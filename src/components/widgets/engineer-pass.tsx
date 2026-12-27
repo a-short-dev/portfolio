@@ -51,7 +51,7 @@ export function EngineerPass() {
 
 				<div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--ink-muted)]">
 					<span>Lagos / Remote</span>
-					<span className="text-[var(--gold-soft)]">drag me</span>
+					<span className="text-[var(--gold-soft)]">Drag to swing</span>
 				</div>
 			</motion.div>
 		</div>

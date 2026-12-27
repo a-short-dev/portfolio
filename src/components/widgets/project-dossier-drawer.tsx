@@ -112,7 +112,7 @@ export function ProjectDossierDrawer({
 									className="atelier-press inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg)] px-3 text-xs text-[var(--ink)] hover:border-[var(--border-strong)]"
 								>
 									<Share2 className="size-3.5" aria-hidden="true" />
-									share
+									Share
 								</button>
 								<button
 									type="button"
@@ -139,8 +139,8 @@ export function ProjectDossierDrawer({
 							</div>
 
 							<div className="space-y-2">
-								<h3 className="font-mono text-xs text-[var(--gold-soft)]">
-									what it does
+								<h3 className="font-mono text-xs uppercase tracking-wider text-[var(--gold-soft)]">
+									Overview
 								</h3>
 								<p className="text-[15px] leading-[1.7] text-[var(--ink)]/90">
 									{project.problem}
@@ -148,8 +148,8 @@ export function ProjectDossierDrawer({
 							</div>
 
 							<div className="space-y-2">
-								<h3 className="font-mono text-xs text-[var(--gold-soft)]">
-									what i built
+								<h3 className="font-mono text-xs uppercase tracking-wider text-[var(--gold-soft)]">
+									What I Built
 								</h3>
 								<p className="text-[15px] leading-[1.7] text-[var(--ink)]/90">
 									{project.solution}
@@ -157,8 +157,8 @@ export function ProjectDossierDrawer({
 							</div>
 
 							<div className="space-y-2.5">
-								<h3 className="font-mono text-xs text-[var(--gold-soft)]">
-									under the hood
+								<h3 className="font-mono text-xs uppercase tracking-wider text-[var(--gold-soft)]">
+									Architecture &amp; Reliability
 								</h3>
 								<ul className="space-y-2">
 									{project.infrastructureHighlights.map((item) => (

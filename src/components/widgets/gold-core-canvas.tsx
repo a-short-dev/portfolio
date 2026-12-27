@@ -301,7 +301,7 @@ export function GoldCoreCanvas({ className = "" }: GoldCoreCanvasProps) {
 				aria-label="Interactive 3D obsidian and brushed-gold sculpture. Drag to rotate."
 			/>
 			<span className="pointer-events-none absolute right-0 bottom-0 left-0 text-center font-mono text-[11px] text-[var(--ink-muted)] opacity-60 transition-opacity group-hover:opacity-100">
-				drag to spin
+				Drag to spin
 			</span>
 		</div>
 	);

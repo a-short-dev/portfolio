@@ -19,7 +19,7 @@ export function HireFooter({ onOpenContact }: HireFooterProps) {
 		try {
 			await navigator.clipboard.writeText(OWNER_INFO.email);
 			setCopied(true);
-			toast.success("Email copied");
+			toast.success("Email copied to clipboard.");
 			window.setTimeout(() => setCopied(false), 2200);
 		} catch {
 			toast.info(OWNER_INFO.email);
@@ -28,25 +28,25 @@ export function HireFooter({ onOpenContact }: HireFooterProps) {
 
 	return (
 		<footer id="say-hi" className="pt-10 pb-28 sm:pt-14 sm:pb-24">
-			{/* Beyond Code + Say Hi + Draggable Pass */}
+			{/* Hiring CTA + Draggable Engineer Pass */}
 			<div className="grid items-center gap-10 border-t border-[var(--border-subtle)] pt-12 sm:grid-cols-12">
 				<div className="space-y-5 sm:col-span-7">
 					<h2 className="text-xl font-semibold tracking-tight text-[var(--ink)] sm:text-2xl">
-						badge is ready — i just need the right team to build with.
+						Looking for a dedicated engineer for your team?
 					</h2>
 
-					<p className="max-w-[48ch] text-[15px] leading-[1.7] text-[var(--ink-muted)]">
-						outside code, i write poetry on{" "}
+					<p className="max-w-[50ch] text-[15px] leading-[1.7] text-[var(--ink-muted)]">
+						Outside of software engineering, I write poetry on{" "}
 						<a
 							href={SOCIAL_LINKS.substack}
 							target="_blank"
 							rel="noopener noreferrer"
 							className="gold-link"
 						>
-							substack
+							Substack
 						</a>{" "}
-						and unwind in the kitchen. if you&apos;re hiring a full-stack or
-						backend-leaning engineer, let&apos;s talk.
+						and spend time cooking. If you&apos;re hiring a full-stack or
+						backend-focused engineer, I&apos;d love to hear about your team.
 					</p>
 
 					<div className="flex flex-wrap items-center gap-3 pt-1">
@@ -84,7 +84,7 @@ export function HireFooter({ onOpenContact }: HireFooterProps) {
 							rel="noopener noreferrer"
 							className="gold-link"
 						>
-							github
+							GitHub
 						</a>
 						<a
 							href={SOCIAL_LINKS.linkedin}
@@ -92,7 +92,7 @@ export function HireFooter({ onOpenContact }: HireFooterProps) {
 							rel="noopener noreferrer"
 							className="gold-link"
 						>
-							linkedin
+							LinkedIn
 						</a>
 						<a
 							href={SOCIAL_LINKS.twitter}
@@ -100,7 +100,7 @@ export function HireFooter({ onOpenContact }: HireFooterProps) {
 							rel="noopener noreferrer"
 							className="gold-link"
 						>
-							x
+							X (Twitter)
 						</a>
 						<a
 							href={SOCIAL_LINKS.whatsapp}
@@ -108,7 +108,7 @@ export function HireFooter({ onOpenContact }: HireFooterProps) {
 							rel="noopener noreferrer"
 							className="gold-link"
 						>
-							whatsapp
+							WhatsApp
 						</a>
 					</div>
 				</div>
@@ -118,12 +118,12 @@ export function HireFooter({ onOpenContact }: HireFooterProps) {
 				</div>
 			</div>
 
-			{/* Animated Handwritten SVG Signature + Quiet Bottom Row */}
+			{/* Animated Handwritten Signature + Bottom Row */}
 			<div className="mt-14 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--border-subtle)] pt-10">
 				<div className="space-y-3">
 					<AnimatedSignature />
 					<p className="font-mono text-xs text-[var(--ink-muted)]">
-						© {new Date().getFullYear()} {OWNER_INFO.name} · built in lagos
+						© {new Date().getFullYear()} {OWNER_INFO.name} · Lagos, Nigeria.
 					</p>
 				</div>
 
@@ -131,7 +131,7 @@ export function HireFooter({ onOpenContact }: HireFooterProps) {
 					href="#intro"
 					className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3.5 text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
 				>
-					<span>back to top</span>
+					<span>Back to top</span>
 					<ArrowUp className="size-3.5" aria-hidden="true" />
 				</a>
 			</div>

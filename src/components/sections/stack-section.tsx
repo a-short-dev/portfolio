@@ -24,11 +24,11 @@ export function StackSection() {
 	return (
 		<section id="stack" className="py-10 sm:py-14">
 			<div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-				<h2 className="text-base font-medium text-[var(--ink)]">
-					what i reach for
+				<h2 className="text-base font-semibold tracking-tight text-[var(--ink)]">
+					Technical Stack
 				</h2>
 				<span className="text-xs text-[var(--ink-muted)]">
-					backend strength, full-stack delivery
+					Backend strength with full-stack delivery.
 				</span>
 			</div>
 

@@ -29,19 +29,18 @@ export const Projects: readonly ProjectCaseStudy[] = [
 		shortTitle: "OpenPaaS",
 		monogram: "OP",
 		domain: "systems",
-		category: "Cloud & Infrastructure as Code",
+		category: "Infrastructure & DevOps Tooling",
 		year: "2026",
-		role: "Systems & Infrastructure Engineer",
-		oneLiner:
-			"declarative IaC cloud control plane, Go orchestrator & edge proxy",
+		role: "Systems & Backend Engineer",
+		oneLiner: "Go-powered deployment automation and server management engine.",
 		problem:
-			"Teams either get locked into expensive managed PaaS clouds or spend months maintaining fragile hand-rolled servers and imperative scripts that drift over time.",
+			"Managing deployments across raw Linux servers often relies on fragile manual scripts that break under updates or drop live user connections.",
 		solution:
-			"Built a lean, cloud-agnostic Infrastructure-as-Code control plane with a Go reconciliation engine, auto-detecting sub-20s buildpacks (Node.js, Next.js, PHP), and instant zero-downtime edge routing.",
+			"Engineered an Infrastructure-as-Code deployment engine in Go with automatic runtime detection (Node.js, Next.js, PHP), fast under-20-second builds, and zero-downtime traffic switching.",
 		infrastructureHighlights: [
-			"Go control engine & lightweight node agent running continuous plan → diff → reconcile loops",
-			"OpenResty (Nginx + Lua) edge gateway with O(1) Redis route resolution preserving live WebSockets & SSE",
-			"Sandboxed runtimes (Podman/Docker, gVisor/Firecracker-ready interface), WireGuard VPN mesh & managed Postgres/Redis",
+			"Go control engine and lightweight node agent running automated health checks and state reconciliation.",
+			"OpenResty (Nginx + Lua) and Redis dynamic routing that keeps WebSockets and streaming connections alive during updates.",
+			"Isolated container sandboxes (Docker/Podman), WireGuard private networking, and managed Postgres/Redis setup.",
 		],
 		techStack: [
 			"Go",
@@ -53,7 +52,7 @@ export const Projects: readonly ProjectCaseStudy[] = [
 			"Redis",
 		],
 		url: null,
-		urlLabel: "In Active Development",
+		urlLabel: "Personal Engineering Project",
 		img: null,
 		schematic: "iac",
 	},
@@ -63,18 +62,18 @@ export const Projects: readonly ProjectCaseStudy[] = [
 		shortTitle: "Doings",
 		monogram: "DG",
 		domain: "web",
-		category: "Consumer Platform",
+		category: "Consumer Web Application",
 		year: "2026",
-		role: "Full-Stack & Systems Engineer",
-		oneLiner: "zero-custody wishlist & peer-to-peer gifting platform",
+		role: "Full-Stack Engineer",
+		oneLiner: "Mobile-first wishlist and direct peer-to-peer gifting app.",
 		problem:
-			"People wanted one clean link they could drop in WhatsApp or Instagram Stories for birthdays and holidays without confusing checkout steps or middleman delays.",
+			"Users needed a single clean link they could share on WhatsApp or Instagram for birthdays and celebrations without confusing checkout steps.",
 		solution:
-			"Built a fast, mobile-first Next.js 16 and React 19 platform (originally launched as Dear Santa) with instant wishlist creation, one-tap sharing, and direct contribution tracking.",
+			"Built a responsive Next.js 16 and React 19 application (originally launched as Dear Santa) with fast wishlist creation, link sharing, and contribution tracking.",
 		infrastructureHighlights: [
-			"PostgreSQL row-level security (RLS) and cursor-paginated queries via Prisma 7",
-			"AES-256-GCM field encryption and idempotent double-entry ledger records",
-			"Rate-limited APIs, structured error logging, and custom design-system tokens",
+			"PostgreSQL row-level security (RLS) and cursor-paginated queries managed through Prisma 7.",
+			"AES-256-GCM field encryption and idempotent ledger records for payment tracking integrity.",
+			"Rate-limited API routes, structured error logging, and a clean accessible design system.",
 		],
 		techStack: [
 			"Next.js 16",
@@ -94,18 +93,19 @@ export const Projects: readonly ProjectCaseStudy[] = [
 		shortTitle: "Techpoint Africa",
 		monogram: "TP",
 		domain: "systems",
-		category: "Media Infrastructure",
+		category: "Media & Publishing Systems",
 		year: "2025",
-		role: "Full-Stack PHP Developer → Technical Partner",
-		oneLiner: "high-traffic media plugins & publishing backend",
+		role: "Full-Stack PHP Developer (6 mos.) & Freelance Contractor",
+		oneLiner:
+			"Custom WordPress plugins and high-traffic publishing integrations.",
 		problem:
-			"High-volume newsrooms need custom editorial tools and third-party integrations that stay fast during traffic spikes.",
+			"High-volume newsrooms require custom editorial tools and external integrations that stay reliable during heavy readership spikes.",
 		solution:
-			"Served 6 months as Full-Stack PHP Developer and continued as an active technical partner—building custom WordPress/PHP plugins and reliable backend integrations.",
+			"Worked for six months as a Full-Stack PHP Developer and continued as a freelance contractor, building custom WordPress/PHP plugins and backend integrations.",
 		infrastructureHighlights: [
-			"Memory-conscious PHP plugin architecture built for high-concurrency readership",
-			"Clean separation between editorial workflows, caching layers, and external APIs",
-			"Ongoing production maintenance and zero-downtime feature rollouts",
+			"Memory-efficient PHP plugin architecture tuned for high-traffic media pages.",
+			"Clean separation between editorial tools, caching layers, and third-party APIs.",
+			"Reliable feature updates and ongoing maintenance without disrupting live publishing.",
 		],
 		techStack: ["PHP", "WordPress", "MySQL", "REST APIs", "Linux", "Nginx"],
 		url: "https://businessfront.com",
@@ -119,18 +119,18 @@ export const Projects: readonly ProjectCaseStudy[] = [
 		shortTitle: "Agbafomate",
 		monogram: "AG",
 		domain: "web",
-		category: "Multi-Tenant SaaS",
+		category: "Business Operations Software",
 		year: "2025",
 		role: "Full-Stack Engineer",
-		oneLiner: "multi-tenant AI laundry & dry-cleaning SaaS",
+		oneLiner: "Order tracking and billing software for laundry businesses.",
 		problem:
-			"Local laundry operators relied on paper tickets and scattered WhatsApp chats, losing track of orders, pricing tiers, and repeat customers.",
+			"Service businesses relying on paper receipts and scattered chats often lose track of customer orders, pricing, and staff handoffs.",
 		solution:
-			"Built a multi-tenant web platform with order intake, automated status updates, subscription billing, and role-based staff access.",
+			"Built a multi-tenant web platform for order intake, automated status updates, subscription billing, and role-based staff permissions.",
 		infrastructureHighlights: [
-			"Tenant-isolated PostgreSQL data model with role-based access control",
-			"Automated order lifecycle tracking and AI-assisted customer workflows",
-			"Responsive operator dashboard tuned for tablets and phones",
+			"Tenant-isolated PostgreSQL database design with role-based access control.",
+			"Automated order lifecycle tracking and AI-assisted customer communication.",
+			"Responsive dashboard built to work smoothly on shop tablets and mobile phones.",
 		],
 		techStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "AI"],
 		url: "https://laundry-saas.vercel.app/",
@@ -147,15 +147,15 @@ export const Projects: readonly ProjectCaseStudy[] = [
 		category: "Consumer Finance",
 		year: "2025",
 		role: "Full-Stack Engineer",
-		oneLiner: "licensed consumer & business lending platform in Lagos",
+		oneLiner: "Loan application and repayment platform for a Lagos lender.",
 		problem:
-			"Borrowers needed a clear, trustworthy application flow on mobile while operations teams needed structured review and compliance records.",
+			"Borrowers needed a clear, trustworthy application flow on mobile, while operations staff needed structured review and compliance records.",
 		solution:
-			"Built the customer-facing web application and backend data workflows with Next.js, Prisma, and PostgreSQL.",
+			"Developed the customer-facing web application and backend data workflows using Next.js, Prisma, and PostgreSQL.",
 		infrastructureHighlights: [
-			"Validated multi-step loan intake with strict server-side schema checks",
-			"Relational PostgreSQL schema for loan states, schedules, and audit history",
-			"Fast server-rendered pages tuned for Nigerian mobile networks",
+			"Multi-step loan intake backed by strict server-side schema validation.",
+			"Relational PostgreSQL schema tracking loan statuses, schedules, and audit history.",
+			"Fast server-rendered pages tuned for mobile network conditions.",
 		],
 		techStack: [
 			"Next.js",
@@ -174,22 +174,23 @@ export const Projects: readonly ProjectCaseStudy[] = [
 		shortTitle: "Oyo Alert & NCC",
 		monogram: "NC",
 		domain: "systems",
-		category: "Public Safety & Telecom",
+		category: "Public Safety & Telecom Systems",
 		year: "2024",
 		role: "Backend & Systems Engineer",
-		oneLiner: "state security dashboard & real-time telecom lookup pipeline",
+		oneLiner:
+			"State security reporting dashboard and fast telecom lookup pipeline.",
 		problem:
-			"Security responders and telecom verification workflows require fast, auditable lookups and reliable uptime under heavy data throughput.",
+			"Public safety teams and telecom verification workflows require fast, auditable data lookups and steady uptime under heavy load.",
 		solution:
-			"Engineered the Laravel/MySQL incident management backend and React dashboard for Oyo State Crime Alert, alongside Python-based real-time lookup pipelines for NCC Tracking.",
+			"Built the Laravel/MySQL incident management backend and React dashboard for Oyo State Crime Alert, plus Python-based real-time lookup services for NCC Tracking.",
 		infrastructureHighlights: [
-			"High-throughput Python data processing pipeline optimized for low-latency lookups",
-			"Role-gated incident management dashboard with full audit trails",
-			"Hardened database indexing and query optimization for large datasets",
+			"High-throughput Python data processing pipeline optimized for low-latency lookups.",
+			"Role-gated incident management dashboard with complete audit trails.",
+			"Indexed database queries engineered to handle large operational datasets.",
 		],
 		techStack: ["PHP", "Laravel", "Python", "MySQL", "React"],
 		url: null,
-		urlLabel: "Internal System",
+		urlLabel: "Internal Client System",
 		img: "/projects/oyo-crime.webp",
 	},
 	{
@@ -198,18 +199,19 @@ export const Projects: readonly ProjectCaseStudy[] = [
 		shortTitle: "Magic Media",
 		monogram: "MM",
 		domain: "web",
-		category: "Interactive Studio & Portal",
+		category: "Interactive Web & Portal",
 		year: "2026",
-		role: "Frontend, 3D & Full-Stack Engineer",
-		oneLiner: "interactive 3D WebGL film studio showcase & production portal",
+		role: "Full-Stack & Frontend Engineer",
+		oneLiner:
+			"Interactive 3D showcase and private production portal for a film studio.",
 		problem:
-			"A Lagos film studio needed a site that felt cinematic without slowing down on everyday phones or hurting lead conversion.",
+			"A Lagos production studio needed an engaging showcase that felt distinct on desktop while remaining fast and responsive on everyday phones.",
 		solution:
-			"Engineered a custom Three.js GLSL stage, scroll-driven gallery, opt-in Web Audio foley, and an authenticated studio portal.",
+			"Built a Three.js WebGL backdrop, scroll-linked gallery, opt-in Web Audio sound effects, and an authenticated production management portal.",
 		infrastructureHighlights: [
-			"Custom GLSL shaders with FPS watchdog and automatic CSS fallback",
-			"Strict CSP headers, Better Auth sessions, and server-validated inquiry APIs",
-			"Zero-dependency Web Audio synthesizer (off by default) with reduced-motion support",
+			"Custom WebGL shaders with an automatic framerate watchdog and CSS fallback.",
+			"Strict security headers, Better Auth login sessions, and server-validated inquiry routes.",
+			"Zero-dependency Web Audio effects (off by default) with full reduced-motion support.",
 		],
 		techStack: [
 			"Next.js 16",
@@ -238,8 +240,8 @@ export const STACK_AREAS: readonly StackArea[] = [
 		id: "backend",
 		label: "Backend & APIs",
 		summary:
-			"My home turf—Go orchestration engines, type-safe REST and streaming APIs, strict validation, rate limiting, and clean domain logic that stays fast under load.",
-		proof: "Shipped across OpenPaaS, Doings, Techpoint Africa & NCC Tracking",
+			"My core strength—building reliable Go services, type-safe REST and streaming APIs, strict input validation, and clean server logic that teams can maintain with confidence.",
+		proof: "Applied across OpenPaaS, Doings, Techpoint Africa & NCC Tracking.",
 		tools: [
 			"Go",
 			"Node.js",
@@ -254,8 +256,8 @@ export const STACK_AREAS: readonly StackArea[] = [
 		id: "data",
 		label: "Data & Security",
 		summary:
-			"Well-indexed relational schemas, PostgreSQL row-level security, cursor pagination, Redis caching, and AES-256-GCM encryption for sensitive records.",
-		proof: "Shipped in Doings, Flexiti & Oyo State Crime Alert",
+			"Well-indexed relational schemas, PostgreSQL row-level security, cursor pagination, Redis caching, and AES-256-GCM encryption to protect sensitive user and business data.",
+		proof: "Applied across Doings, Flexiti & Oyo State Crime Alert.",
 		tools: [
 			"PostgreSQL",
 			"Prisma",
@@ -269,8 +271,8 @@ export const STACK_AREAS: readonly StackArea[] = [
 		id: "frontend",
 		label: "Web & Mobile UI",
 		summary:
-			"Even as a backend-first engineer, I care deeply about the interface—fast React 19 Server Components, native Swift & Kotlin apps, and smooth GPU-only motion.",
-		proof: "Shipped in Doings, Magic Media Studios & native mobile builds",
+			"Responsive web and mobile applications built with React 19, Next.js, native Swift (iOS), and Kotlin (Android)—keeping interfaces clear, accessible, and fast.",
+		proof: "Applied across Doings, Magic Media Studios & native mobile apps.",
 		tools: [
 			"React 19",
 			"Next.js 16",
@@ -282,11 +284,10 @@ export const STACK_AREAS: readonly StackArea[] = [
 	},
 	{
 		id: "infra",
-		label: "Cloud & IaC",
+		label: "Cloud & Infrastructure",
 		summary:
-			"Building Infrastructure as Code from first principles—Go reconcilers, OpenResty (Lua) edge proxies, WireGuard meshes, rootless containers, Linux VPS ops, and CI/CD.",
-		proof:
-			"Powering OpenPaaS and every production deployment with low overhead",
+			"Practical infrastructure engineering: Go automation tooling, OpenResty (Nginx + Lua) routing, Docker/Podman containers, WireGuard networking, Linux servers, AWS, and CI/CD.",
+		proof: "Applied across OpenPaaS and production client deployments.",
 		tools: [
 			"Go (IaC)",
 			"OpenResty / Lua",
@@ -308,28 +309,22 @@ export interface ExperienceItem {
 
 export const EXPERIENCE_HIGHLIGHTS: readonly ExperienceItem[] = [
 	{
-		role: "systems & infrastructure engineer",
-		org: "@openpaas (iac control plane)",
+		role: "Full-Stack PHP Developer (6 mos.) & Freelance Contractor",
+		org: "Businessfront (Techpoint Africa)",
 		outcome:
-			"building a declarative Go-powered cloud orchestrator with OpenResty/Redis zero-reload routing, WireGuard networking, and sub-20s builds.",
-	},
-	{
-		role: "full-stack php developer → technical partner",
-		org: "@businessfront (techpoint africa)",
-		outcome:
-			"built custom WordPress/PHP plugins and high-traffic media integrations; retained as ongoing contract partner.",
+			"Built custom WordPress and PHP plugins, editorial workflows, and third-party integrations for high-traffic publications.",
 		url: "https://businessfront.com",
 	},
 	{
-		role: "full-stack & mobile engineer",
-		org: "@product & client builds",
+		role: "Full-Stack & Mobile Software Engineer",
+		org: "Client & Product Engineering",
 		outcome:
-			"shipped end-to-end consumer web, fintech, multi-tenant SaaS, and 3D platforms including Doings, Agbafomate, Flexiti, and Magic Media.",
+			"Delivered end-to-end web, finance, business operations, and 3D applications including Doings, Flexiti, Agbafomate, and Magic Media.",
 	},
 	{
-		role: "backend & systems engineer",
-		org: "@public safety & telecom",
+		role: "Backend & Systems Engineer",
+		org: "Infrastructure, Telecom & Public Safety",
 		outcome:
-			"engineered the Oyo State Crime Alert backend/dashboard and real-time Python lookup pipelines for NCC Tracking.",
+			"Built the Oyo State Crime Alert backend, real-time Python lookup pipelines for NCC Tracking, and Go deployment automation tooling.",
 	},
 ];

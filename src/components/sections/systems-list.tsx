@@ -21,9 +21,9 @@ const FILTERS: ReadonlyArray<{
 	readonly id: FilterKey;
 	readonly label: string;
 }> = [
-	{ id: "all", label: "all" },
-	{ id: "web", label: "web & saas" },
-	{ id: "systems", label: "systems & infra" },
+	{ id: "all", label: "All" },
+	{ id: "web", label: "Web & Apps" },
+	{ id: "systems", label: "Backend & Infra" },
 ];
 
 export function SystemsList({ onSelectProject }: SystemsListProps) {
@@ -44,8 +44,8 @@ export function SystemsList({ onSelectProject }: SystemsListProps) {
 		<section id="systems" className="py-10 sm:py-14">
 			{/* Section Header + Inline Sliding Gold Filter Pills */}
 			<div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-				<h2 className="text-base font-medium text-[var(--ink)]">
-					things i&apos;ve built
+				<h2 className="text-base font-semibold tracking-tight text-[var(--ink)]">
+					Selected Projects
 				</h2>
 
 				<div
@@ -91,8 +91,8 @@ export function SystemsList({ onSelectProject }: SystemsListProps) {
 						onClick={() => onSelectProject(project)}
 						className="group/row system-row-focus flex min-h-16 w-full cursor-pointer flex-col gap-2 py-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6"
 					>
-						<div className="flex items-center gap-4 min-w-0">
-							{/* Crisp Micro-Thumbnail that scales & tilts on hover */}
+						<div className="flex min-w-0 items-center gap-4">
+							{/* Crisp Micro-Thumbnail */}
 							<div className="system-row-thumb relative h-9 w-14 shrink-0 overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)]">
 								{project.img ? (
 									<Image
@@ -113,7 +113,7 @@ export function SystemsList({ onSelectProject }: SystemsListProps) {
 								<span className="block truncate text-[15.5px] font-medium text-[var(--ink)]">
 									{project.title}
 								</span>
-								<span className="block truncate text-xs text-[var(--ink-muted)] sm:hidden">
+								<span className="block text-xs leading-relaxed text-[var(--ink-muted)] sm:hidden">
 									{project.oneLiner}
 								</span>
 							</div>

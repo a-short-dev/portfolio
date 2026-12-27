@@ -13,10 +13,10 @@ export interface FloatingNavProps {
 }
 
 const NAV_ITEMS = [
-	{ id: "intro", label: "intro" },
-	{ id: "experience", label: "work" },
-	{ id: "systems", label: "projects" },
-	{ id: "stack", label: "stack" },
+	{ id: "intro", label: "Intro" },
+	{ id: "experience", label: "Experience" },
+	{ id: "systems", label: "Projects" },
+	{ id: "stack", label: "Stack" },
 ] as const;
 
 export function FloatingNav({
@@ -50,21 +50,21 @@ export function FloatingNav({
 	}, []);
 
 	return (
-		<header className="pointer-events-none fixed top-4 right-0 left-0 z-40 flex justify-center px-4">
+		<header className="pointer-events-none fixed top-4 right-0 left-0 z-40 flex justify-center px-3 sm:px-4">
 			<nav
 				aria-label="Primary navigation"
-				className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-[var(--gold-ring)] bg-[var(--surface)]/82 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:gap-2 sm:px-2.5"
+				className="pointer-events-auto flex max-w-full items-center gap-1 rounded-full border border-[var(--gold-ring)] bg-[var(--surface)]/85 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:gap-2 sm:px-2.5"
 			>
-				{/* Brand Capsule Mark (homage to original a_short_dev gold pill) */}
+				{/* Brand Mark */}
 				<a
 					href="#intro"
-					className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 font-mono text-xs font-medium tracking-wide text-[var(--ink)] transition-colors hover:text-[var(--gold-soft)]"
+					className="inline-flex min-h-9 items-center gap-2 rounded-full px-2.5 font-mono text-xs font-medium tracking-wide text-[var(--ink)] transition-colors hover:text-[var(--gold-soft)] sm:px-3"
 				>
 					<span
-						className="inline-block size-2 rounded-full bg-[var(--gold)]"
+						className="inline-block size-2 shrink-0 rounded-full bg-[var(--gold)]"
 						aria-hidden="true"
 					/>
-					<span>oluwaleke</span>
+					<span>Oluwaleke</span>
 				</a>
 
 				<span
@@ -72,7 +72,7 @@ export function FloatingNav({
 					aria-hidden="true"
 				/>
 
-				{/* Center Section Pills */}
+				{/* Section Links */}
 				<div className="hidden items-center gap-0.5 sm:flex">
 					{NAV_ITEMS.map((item) => {
 						const active = activeId === item.id;
@@ -104,14 +104,14 @@ export function FloatingNav({
 					aria-hidden="true"
 				/>
 
-				{/* Seasonal Snow & Audio Controls */}
+				{/* Snow & Sound Controls */}
 				<button
 					type="button"
 					onClick={onToggleSnow}
 					aria-pressed={snowOn}
 					aria-label={snowOn ? "Turn snow off" : "Turn snow on"}
-					title={snowOn ? "Snow on" : "Snow off"}
-					className={`atelier-press inline-flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+					title={snowOn ? "Snow: On" : "Snow: Off"}
+					className={`atelier-press inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors ${
 						snowOn
 							? "border-[var(--gold-ring)] bg-[var(--gold-tint)] text-[var(--gold-soft)]"
 							: "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -125,8 +125,8 @@ export function FloatingNav({
 					onClick={onToggleAudio}
 					aria-pressed={audioOn}
 					aria-label={audioOn ? "Mute sound" : "Enable sound"}
-					title={audioOn ? "Sound on" : "Sound off"}
-					className={`atelier-press inline-flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+					title={audioOn ? "Sound: On" : "Sound: Off"}
+					className={`atelier-press inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors ${
 						audioOn
 							? "border-[var(--gold-ring)] bg-[var(--gold-tint)] text-[var(--gold-soft)]"
 							: "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -143,9 +143,9 @@ export function FloatingNav({
 				<button
 					type="button"
 					onClick={onOpenContact}
-					className="atelier-press inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[var(--gold)] px-3.5 text-xs font-semibold text-[var(--gold-fg)] transition-colors hover:bg-[var(--gold-soft)]"
+					className="atelier-press inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[var(--gold)] px-3.5 text-xs font-semibold text-[var(--gold-fg)] transition-colors hover:bg-[var(--gold-soft)]"
 				>
-					<span>let&apos;s talk</span>
+					<span>Contact</span>
 					<ArrowUpRight className="size-3.5" aria-hidden="true" />
 				</button>
 			</nav>

@@ -16,16 +16,16 @@ const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const STORAGE_KEY = "leke_portfolio_chat_v2";
 
 const SUGGESTED_PROMPTS = [
-	"Tell me about OpenPaaS & Go IaC work",
-	"What backend & infrastructure work has Leke done?",
-	"Tell me about Doings & Agbafomate",
-	"What did Leke build at Techpoint Africa?",
+	"What did Oluwaleke build at Businessfront / Techpoint Africa?",
+	"What backend and infrastructure experience does he have?",
+	"Tell me about OpenPaaS and his Go engineering work.",
+	"Is Oluwaleke available for full-time roles?",
 ] as const;
 
 const INITIAL_MESSAGE: Message = {
 	id: "welcome",
 	content:
-		"Hi — I'm Leke's engineering briefing assistant. Ask me about his backend architecture, mobile & web work, or any project on this page.",
+		"Hi! I'm Oluwaleke's portfolio assistant. Ask me about his work history, backend and infrastructure skills, or any project on this page.",
 	isUser: false,
 	timestamp: new Date(),
 };
@@ -239,7 +239,7 @@ export function AssistantDrawer({
 					className="size-4 text-[var(--gold-soft)]"
 					aria-hidden="true"
 				/>
-				<span>ask about leke</span>
+				<span>Ask AI</span>
 			</button>
 
 			{/* Drawer */}
@@ -263,7 +263,7 @@ export function AssistantDrawer({
 									aria-hidden="true"
 								/>
 								<span className="font-medium text-[var(--ink)]">
-									ask about leke
+									Portfolio Assistant
 								</span>
 							</div>
 							<button
@@ -307,7 +307,7 @@ export function AssistantDrawer({
 												}}
 												className="mt-2 text-xs text-[var(--gold-soft)] hover:underline"
 											>
-												Open contact form →
+												Open Contact Form →
 											</button>
 										) : null}
 									</div>

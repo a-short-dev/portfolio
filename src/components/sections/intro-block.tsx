@@ -49,44 +49,49 @@ export function IntroBlock({
 		<>
 			{/* Intro */}
 			<section id="intro" className="pt-24 pb-12 sm:pt-28 sm:pb-16">
-				{/* Quiet Status & Live Lagos Clock */}
-				<div className="mb-10 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
-					<div className="inline-flex items-center gap-2">
+				{/* Clean Single-Row Availability & Time Strip */}
+				<div className="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs text-[var(--ink-muted)]">
+					<span className="inline-flex items-center gap-2">
 						<span
-							className="inline-block size-2 rounded-full bg-[var(--status-ok)]"
+							className="inline-block size-2 shrink-0 rounded-full bg-[var(--status-ok)]"
 							aria-hidden="true"
 						/>
-						<span>open to full-stack, mobile &amp; backend roles</span>
-					</div>
-					<div className="font-mono tabular-nums">
-						lagos{lagosTime ? ` · ${lagosTime} wat` : ""}
-					</div>
+						<span>Open to full-time engineering roles</span>
+					</span>
+					<span className="hidden font-mono tabular-nums sm:inline">
+						Lagos, Nigeria{lagosTime ? ` · ${lagosTime} WAT` : ""}
+					</span>
 				</div>
 
 				{/* Asymmetric Editorial Intro + Floating 3D Gold Sculpture */}
-				<div className="grid items-center gap-8 sm:grid-cols-12 sm:gap-6">
+				<div className="grid items-center gap-10 sm:grid-cols-12 sm:gap-6">
 					<motion.div
 						initial={{ opacity: 0, y: 12 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.45, ease: EASE_OUT }}
 						className="space-y-5 sm:col-span-8"
 					>
-						<h1 className="text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--ink)] sm:text-[2.35rem]">
-							hi, i&apos;m{" "}
-							<span className="text-[var(--gold-soft)]">oluwaleke</span>. i
-							build reliable backends and clean interfaces.
-						</h1>
+						<div className="space-y-2.5">
+							<p className="font-mono text-xs tracking-wide text-[var(--gold-soft)]">
+								Full-Stack Software Engineer
+							</p>
+							<h1 className="text-3xl font-semibold leading-[1.14] tracking-[-0.025em] text-[var(--ink)] sm:text-[2.4rem]">
+								Hi, I&apos;m{" "}
+								<span className="text-[var(--gold-soft)]">Oluwaleke</span>. I
+								build reliable backends and clean products.
+							</h1>
+						</div>
 
 						<p className="max-w-[54ch] text-[15.5px] leading-[1.75] text-[var(--ink-muted)] sm:text-base">
-							full-stack software engineer based in lagos. my strongest edge is
-							on the backend and infrastructure—APIs, PostgreSQL, security, and
-							deployments that stay calm under load—paired with sharp web and
-							native mobile engineering so the product feels effortless to use.
+							I specialize in backend systems, APIs, databases, and cloud
+							infrastructure that keep software fast and dependable. I also
+							build responsive web and native mobile interfaces so the whole
+							product works smoothly from server to screen.
 						</p>
 
 						<div className="flex flex-wrap items-center gap-3 pt-1">
 							<KineticButton
-								label="Let's talk"
+								label="Get in touch"
 								variant="gold"
 								onClick={onOpenContact}
 								icon={<ArrowUpRight className="size-4" aria-hidden="true" />}
@@ -111,7 +116,7 @@ export function IntroBlock({
 								rel="noopener noreferrer"
 								className="gold-link"
 							>
-								github
+								GitHub
 							</a>
 							<a
 								href={SOCIAL_LINKS.linkedin}
@@ -119,7 +124,7 @@ export function IntroBlock({
 								rel="noopener noreferrer"
 								className="gold-link"
 							>
-								linkedin
+								LinkedIn
 							</a>
 							<a
 								href={SOCIAL_LINKS.twitter}
@@ -127,7 +132,7 @@ export function IntroBlock({
 								rel="noopener noreferrer"
 								className="gold-link"
 							>
-								x / twitter
+								X (Twitter)
 							</a>
 							<a
 								href={SOCIAL_LINKS.substack}
@@ -135,7 +140,7 @@ export function IntroBlock({
 								rel="noopener noreferrer"
 								className="gold-link"
 							>
-								writing
+								Writing
 							</a>
 						</div>
 					</motion.div>
@@ -147,21 +152,21 @@ export function IntroBlock({
 						transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
 						className="flex justify-center sm:col-span-4 sm:justify-end"
 					>
-						<GoldCoreCanvas className="size-44 sm:size-48" />
+						<GoldCoreCanvas className="size-40 sm:size-48" />
 					</motion.div>
 				</div>
 
-				{/* Smooth Async Spotify Pulse (Zero Layout Shift) */}
+				{/* Smooth Async Spotify Pulse */}
 				<SpotifyPulse />
 			</section>
 
 			{/* Experience Bullets */}
 			<section id="experience" className="py-10 sm:py-12">
-				<h2 className="mb-5 text-base font-medium text-[var(--ink)]">
-					where i&apos;ve shipped
+				<h2 className="mb-5 text-base font-semibold tracking-tight text-[var(--ink)]">
+					Experience
 				</h2>
 
-				<ul className="space-y-3.5 text-[15px] leading-[1.7] text-[var(--ink-muted)]">
+				<ul className="space-y-4 text-[15px] leading-[1.7] text-[var(--ink-muted)]">
 					{EXPERIENCE_HIGHLIGHTS.map((item) => (
 						<li key={item.org} className="flex items-start gap-3">
 							<span
@@ -169,7 +174,10 @@ export function IntroBlock({
 								aria-hidden="true"
 							/>
 							<p className="max-w-[62ch]">
-								<span className="text-[var(--ink)]">{item.role}</span>{" "}
+								<span className="font-medium text-[var(--ink)]">
+									{item.role}
+								</span>{" "}
+								at{" "}
 								{item.url ? (
 									<a
 										href={item.url}
@@ -182,7 +190,7 @@ export function IntroBlock({
 								) : (
 									<span className="text-[var(--gold-soft)]">{item.org}</span>
 								)}
-								; {item.outcome}
+								. {item.outcome}
 							</p>
 						</li>
 					))}

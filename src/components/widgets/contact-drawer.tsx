@@ -17,12 +17,12 @@ export interface ContactDrawerProps {
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const emailSchema = z.object({
-	name: z.string().min(2, "Please enter at least 2 characters"),
-	email: z.string().email("Please enter a valid email address"),
+	name: z.string().min(2, "Please enter at least 2 characters."),
+	email: z.string().email("Please enter a valid email address."),
 	message: z
 		.string()
-		.min(10, "Please share at least 10 characters")
-		.max(350, "Please keep your message under 350 characters"),
+		.min(10, "Please share at least 10 characters.")
+		.max(350, "Please keep your message under 350 characters."),
 });
 
 type EmailValues = z.infer<typeof emailSchema>;
@@ -123,10 +123,10 @@ export function ContactDrawer({ open, onClose }: ContactDrawerProps) {
 						<div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-6 py-4">
 							<div>
 								<h2 className="text-lg font-semibold tracking-tight text-[var(--ink)]">
-									let&apos;s talk
+									Get in Touch
 								</h2>
 								<p className="font-mono text-xs text-[var(--ink-muted)]">
-									{OWNER_INFO.email} · whatsapp
+									{OWNER_INFO.email} · WhatsApp
 								</p>
 							</div>
 							<button
@@ -250,7 +250,7 @@ export function ContactDrawer({ open, onClose }: ContactDrawerProps) {
 									className="atelier-press inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--gold)] px-4 text-sm font-semibold text-[var(--gold-fg)] hover:bg-[var(--gold-soft)] disabled:cursor-not-allowed disabled:opacity-50"
 								>
 									<Send className="size-3.5" aria-hidden="true" />
-									{submitting ? "Sending..." : "Send email"}
+									{submitting ? "Sending..." : "Send Email"}
 								</button>
 							</form>
 						) : (

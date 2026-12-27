@@ -91,7 +91,7 @@ export function AnimatedSignature() {
 				/>
 			</svg>
 			<span className="font-mono text-[11px] text-[var(--ink-muted)] opacity-0 transition-opacity group-hover:opacity-100">
-				click to replay
+				Click to replay
 			</span>
 		</button>
 	);

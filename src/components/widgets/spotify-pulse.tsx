@@ -91,7 +91,7 @@ export function SpotifyPulse() {
 			<div className="overflow-hidden">
 				{track ? (
 					<div className="flex flex-wrap items-center gap-2 pt-5 text-sm text-[var(--ink-muted)]">
-						<span>{track.isPlaying ? "listening to" : "last played"}</span>
+						<span>{track.isPlaying ? "Listening to" : "Last played"}</span>
 						<span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] py-0.5 pr-3 pl-1">
 							{track.image ? (
 								<Image
