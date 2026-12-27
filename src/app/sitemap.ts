@@ -2,13 +2,12 @@ import type { MetadataRoute } from "next";
 import { DOMAINS } from "@/lib/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const baseUrl = DOMAINS.canonical;
-	const buildDate = new Date("2026-07-12T00:00:00Z");
+	const now = new Date();
 
 	return [
 		{
-			url: baseUrl,
-			lastModified: buildDate,
+			url: DOMAINS.canonical,
+			lastModified: now,
 			changeFrequency: "weekly",
 			priority: 1,
 		},

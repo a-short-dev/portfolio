@@ -1,46 +1,34 @@
 import type { MetadataRoute } from "next";
 import { DOMAINS } from "@/lib/constants";
 
+const DISALLOW = ["/api/", "/login", "/get-token", "/dev", "/client"];
+
 export default function robots(): MetadataRoute.Robots {
 	return {
 		rules: [
 			{
 				userAgent: "*",
-				allow: "/",
-				disallow: ["/api/", "/login", "/dev", "/get-token", "/client"],
+				allow: ["/", "/llms.txt"],
+				disallow: DISALLOW,
 			},
-			// AI Crawlers - explicitly allow crawling the public parts of sitemap
+			// AI Search & Agent Crawlers — explicitly welcome on public portfolio & llms.txt
 			{
-				userAgent: "GPTBot",
-				allow: "/",
-				disallow: ["/api/", "/login", "/dev", "/get-token", "/client"],
-			},
-			{
-				userAgent: "ChatGPT-User",
-				allow: "/",
-				disallow: ["/api/", "/login", "/dev", "/get-token", "/client"],
-			},
-			{
-				userAgent: "Claude-Web",
-				allow: "/",
-				disallow: ["/api/", "/login", "/dev", "/get-token", "/client"],
-			},
-			{
-				userAgent: "Anthropic-AI",
-				allow: "/",
-				disallow: ["/api/", "/login", "/dev", "/get-token", "/client"],
-			},
-			{
-				userAgent: "Google-Extended",
-				allow: "/",
-				disallow: ["/api/", "/login", "/dev", "/get-token", "/client"],
-			},
-			{
-				userAgent: "PerplexityBot",
-				allow: "/",
-				disallow: ["/api/", "/login", "/dev", "/get-token", "/client"],
+				userAgent: [
+					"GPTBot",
+					"OAI-SearchBot",
+					"ChatGPT-User",
+					"ClaudeBot",
+					"Claude-Web",
+					"Anthropic-AI",
+					"Google-Extended",
+					"PerplexityBot",
+					"Applebot-Extended",
+				],
+				allow: ["/", "/llms.txt"],
+				disallow: DISALLOW,
 			},
 		],
 		sitemap: `${DOMAINS.canonical}/sitemap.xml`,
+		host: DOMAINS.canonical,
 	};
 }

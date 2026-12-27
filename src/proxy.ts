@@ -122,7 +122,7 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
-    // Intercept all paths including API routes but excluding static assets
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
+    // Intercept all paths including API routes but excluding static/crawler assets
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|llms.txt|manifest.webmanifest|og-image.png|projects/).*)",
   ],
 };

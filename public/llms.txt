@@ -1,0 +1,30 @@
+# Oluwaleke Abiodun
+
+> Full-Stack Software Engineer based in Lagos, Nigeria (open to remote & relocation). Strongest on backend and cloud infrastructure — Go Infrastructure-as-Code, APIs, PostgreSQL, security, and Linux deployments — paired with sharp React/Next.js web and native Swift/Kotlin mobile engineering.
+
+Canonical URL: https://oluwaleke.dev
+Contact: mailto:lakessyde@gmail.com
+
+## Core Stack
+- **Backend & APIs:** Go, Node.js, NestJS, TypeScript, Python, PHP / Laravel, Rust
+- **Data & Security:** PostgreSQL (RLS, indexing, cursor pagination), Prisma, MySQL, Upstash Redis, Better Auth, AES-256-GCM encryption
+- **Web & Mobile UI:** React 19, Next.js 16, Tailwind CSS, Three.js, Framer Motion, Swift (iOS/macOS), Kotlin (Android)
+- **Cloud & IaC:** Go reconciliation engines, OpenResty (Nginx + Lua) dynamic Redis edge routing, Docker / rootless Podman, WireGuard VPN meshes, Linux, AWS, GitHub Actions CI/CD, Vercel
+
+## Flagship Systems
+- **OpenPaaS** (In active development): Declarative, cloud-agnostic Infrastructure-as-Code control plane with a Go reconciliation engine & node agent, OpenResty (Lua) + Redis zero-reload routing preserving WebSockets/SSE, WireGuard mesh, sub-20s auto-detecting buildpacks, and sandboxed container/VM runtimes.
+- **Doings** (https://usedoings.com): Nigerian wishlist and zero-custody peer-to-peer gifting platform built with Next.js 16, React 19, Prisma 7, PostgreSQL RLS, Better Auth, and AES-256-GCM field encryption.
+- **Businessfront / Techpoint Africa** (https://businessfront.com): Custom PHP/WordPress plugins, editorial workflows, and high-traffic media infrastructure (6 months Full-Stack PHP Developer, retained as ongoing technical partner).
+- **Agbafomate** (https://laundry-saas.vercel.app/): Multi-tenant AI-assisted SaaS platform for laundry and dry-cleaning operations, order tracking, subscriptions, and RBAC (Next.js, Prisma, PostgreSQL).
+- **Flexiti** (https://flexiti.com.ng): Licensed consumer and business lending platform in Lagos with validated loan workflows and PostgreSQL audit history.
+- **Oyo State Crime Alert & NCC Tracking** (Internal government/telecom systems): State security reporting dashboard (PHP/Laravel, MySQL, React) and high-throughput real-time phone number lookup infrastructure (Python).
+- **Magic Media Studios** (https://magic-mediatv.vercel.app/): Interactive Lagos film, TV, and stage studio showcase with custom Three.js GLSL stage lighting, Web Audio foley, and authenticated studio portal.
+
+## Links
+- Portfolio: https://oluwaleke.dev
+- GitHub: https://github.com/a-short-dev
+- LinkedIn: https://www.linkedin.com/in/ashortdev/
+- X / Twitter: https://x.com/a_short_dev
+- Substack (Writing): https://devweaver.substack.com
+- Sitemap: https://oluwaleke.dev/sitemap.xml
+- Robots: https://oluwaleke.dev/robots.txt
