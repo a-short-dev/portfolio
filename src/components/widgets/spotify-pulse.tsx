@@ -12,37 +12,73 @@ interface SpotifyTrack {
 	readonly url?: string;
 }
 
+interface SpotifyApiPayload {
+	readonly configured?: boolean;
+	readonly isPlaying?: boolean;
+	readonly name?: string;
+	readonly title?: string;
+	readonly artist?: string;
+	readonly image?: string;
+	readonly albumImageUrl?: string;
+	readonly url?: string;
+	readonly songUrl?: string;
+}
+
 export function SpotifyPulse() {
 	const [track, setTrack] = useState<SpotifyTrack | null>(null);
 
 	useEffect(() => {
 		let mounted = true;
+		let intervalId: number | undefined;
+
+		function stopPolling() {
+			if (intervalId !== undefined) {
+				window.clearInterval(intervalId);
+				intervalId = undefined;
+			}
+		}
 
 		async function loadTrack() {
+			if (document.hidden) return;
 			try {
 				const res = await fetch("/api/spotify/current");
-				if (!res.ok) return;
-				const data = (await res.json()) as Partial<SpotifyTrack>;
+				if (!res.ok) {
+					stopPolling();
+					return;
+				}
+				const data = (await res.json()) as SpotifyApiPayload;
 				if (!mounted) return;
-				if (data.name && data.artist) {
+
+				// Stop polling cleanly when Spotify env vars are not configured
+				if (data.configured === false) {
+					stopPolling();
+					return;
+				}
+
+				const name = data.name ?? data.title;
+				if (name && data.artist) {
 					setTrack({
 						isPlaying: Boolean(data.isPlaying),
-						name: data.name,
+						name,
 						artist: data.artist,
-						image: data.image,
-						url: data.url,
+						image: data.image ?? data.albumImageUrl,
+						url: data.url ?? data.songUrl,
 					});
 				}
 			} catch {
-				// Stay quietly hidden when offline
+				// Stop polling on network / connection error so console stays clean
+				stopPolling();
 			}
 		}
 
 		void loadTrack();
-		const id = window.setInterval(loadTrack, 45000);
+		intervalId = window.setInterval(() => {
+			void loadTrack();
+		}, 45000);
+
 		return () => {
 			mounted = false;
-			window.clearInterval(id);
+			stopPolling();
 		};
 	}, []);
 

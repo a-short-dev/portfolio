@@ -1,6 +1,5 @@
-// Server Component — no "use client" directive
+// Server Component — statically prerendered for Edge CDN speed
 
-import { headers } from "next/headers";
 import { PortfolioExperience } from "@/components/layout/portfolio-experience";
 import { Projects } from "@/data/projects";
 import { DOMAINS, OWNER_INFO, SOCIAL_LINKS } from "@/lib/constants";
@@ -91,15 +90,11 @@ const structuredDataGraph = {
 	],
 };
 
-export default async function HomePage() {
-	const headersList = await headers();
-	const nonce = headersList.get("x-nonce") || undefined;
-
+export default function HomePage() {
 	return (
 		<>
 			<script
 				type="application/ld+json"
-				nonce={nonce}
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: Structured data JSON-LD
 				dangerouslySetInnerHTML={{
 					__html: JSON.stringify(structuredDataGraph),

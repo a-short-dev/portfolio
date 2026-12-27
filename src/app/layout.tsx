@@ -108,6 +108,8 @@ export default function RootLayout({
 }: Readonly<{
 	children: ReactNode;
 }>) {
+	const isVercel = process.env.VERCEL === "1";
+
 	return (
 		<html
 			lang="en"
@@ -127,8 +129,12 @@ export default function RootLayout({
 						},
 					}}
 				/>
-				<Analytics />
-				<SpeedInsights />
+				{isVercel ? (
+					<>
+						<Analytics />
+						<SpeedInsights />
+					</>
+				) : null}
 			</body>
 		</html>
 	);
