@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, MessageSquareText } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { KineticButton } from "@/components/ui/kinetic-button";
 import { SpotifyPulse } from "@/components/widgets/spotify-pulse";
@@ -120,7 +119,7 @@ export function IntroBlock({
 							/>
 						</div>
 
-						<div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm">
+						<div className="flex items-center gap-5 pt-1 text-sm">
 							<a
 								href={SOCIAL_LINKS.github}
 								target="_blank"
@@ -143,19 +142,8 @@ export function IntroBlock({
 								rel="noopener noreferrer"
 								className="gold-link"
 							>
-								X (Twitter)
+								X
 							</a>
-							<a
-								href={SOCIAL_LINKS.substack}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="gold-link"
-							>
-								Writing
-							</a>
-							<Link href="/invoices" className="gold-link">
-								Free Invoice Maker
-							</Link>
 						</div>
 					</motion.div>
 

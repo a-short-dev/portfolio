@@ -54,7 +54,7 @@ export function StackSection({
 				<div
 					role="tablist"
 					aria-label="Engineering focus areas"
-					className="flex flex-row gap-1 overflow-x-auto border-b border-[var(--border-subtle)] p-2 md:col-span-4 md:flex-col md:border-r md:border-b-0 md:p-2.5"
+					className="no-scrollbar flex flex-row gap-1 overflow-x-auto border-b border-[var(--border-subtle)] p-2 md:col-span-4 md:flex-col md:border-r md:border-b-0 md:p-2.5"
 				>
 					{STACK_AREAS.map((area) => {
 						const isActive = area.id === activeId;

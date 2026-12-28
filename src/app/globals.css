@@ -221,6 +221,15 @@
 	scrollbar-color: var(--border-strong) transparent;
 }
 
+.no-scrollbar {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
 ::-webkit-scrollbar {
 	width: 6px;
 	height: 6px;

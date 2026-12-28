@@ -110,7 +110,7 @@ export function ProjectDossierDrawer({
 								<button
 									type="button"
 									onClick={() => void handleShare(project)}
-									className="atelier-press inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--ink)] hover:border-[var(--border-strong)]"
+									className="atelier-press inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--ink)] hover:border-[var(--border-strong)]"
 								>
 									<Share2 className="size-3.5" aria-hidden="true" />
 									Copy link

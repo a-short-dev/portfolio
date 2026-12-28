@@ -63,6 +63,11 @@ export function PortfolioExperience() {
 		el?.scrollIntoView({ behavior: "smooth", block: "start" });
 	}
 
+	function handleSelectProjectBySlug(slug: string) {
+		const match = Projects.find((p) => p.slug === slug);
+		if (match) handleOpenDossier(match);
+	}
+
 	return (
 		<div className="atelier-canvas relative min-h-dvh overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
 			{/* Subtle Tactile Matte Stone Micro-Grain */}
@@ -122,6 +127,7 @@ export function PortfolioExperience() {
 				isOpen={assistantOpen}
 				onOpenChange={setAssistantOpen}
 				onOpenContact={handleOpenContact}
+				onSelectProjectBySlug={handleSelectProjectBySlug}
 			/>
 		</div>
 	);
