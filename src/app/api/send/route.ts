@@ -1,15 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
-import { EmailTemplate } from "@/components/email-template";
-import { getClientIP, isRateLimited } from "@/lib/agent/rate-limiter";
-import { OWNER_INFO } from "@/lib/constants";
-import { contactFormSchema } from "@/lib/validation";
+import { sendContactInquiry } from "@/features/contact/contact.dal";
+import { contactFormSchema } from "@/features/contact/contact.schema";
+import { getClientIp, isRateLimited } from "@/infra/security/rate-limit";
 
 export async function POST(req: NextRequest) {
-	const clientIP = getClientIP(req);
+	const clientIp = getClientIp(req);
 
-	// Limit to 5 emails per hour per IP to prevent spambot abuse
-	if (await isRateLimited(clientIP, "email", 5, 60 * 60 * 1000)) {
+	if (await isRateLimited(clientIp, "email", 5, 60 * 60 * 1000)) {
 		return NextResponse.json(
 			{
 				error:
@@ -20,7 +17,7 @@ export async function POST(req: NextRequest) {
 	}
 
 	try {
-		const body = await req.json();
+		const body: unknown = await req.json();
 		const parsed = contactFormSchema.safeParse(body);
 		if (!parsed.success) {
 			return NextResponse.json(
@@ -29,31 +26,10 @@ export async function POST(req: NextRequest) {
 			);
 		}
 
-		const { name, email, message } = parsed.data;
-
-		if (!process.env.RESEND_API_KEY) {
+		const result = await sendContactInquiry(parsed.data);
+		if (!result.ok) {
 			return NextResponse.json(
-				{ error: "Email service is not configured currently." },
-				{ status: 500 },
-			);
-		}
-
-		const resend = new Resend(process.env.RESEND_API_KEY);
-		const { error } = await resend.emails.send({
-			from: "onboarding@resend.dev",
-			to: OWNER_INFO.email,
-			subject: `Hiring / Engineering Inquiry from ${name}`,
-			react: EmailTemplate({
-				name,
-				email,
-				message,
-			}),
-		});
-
-		if (error) {
-			console.error("Email send API Resend error:", error);
-			return NextResponse.json(
-				{ error: "Failed to send the message. Please try again later." },
+				{ error: result.error ?? "Failed to send message." },
 				{ status: 500 },
 			);
 		}
@@ -61,7 +37,7 @@ export async function POST(req: NextRequest) {
 		return NextResponse.json({ success: true });
 	} catch (error: unknown) {
 		const message = error instanceof Error ? error.message : String(error);
-		console.error("Email send API unexpected error:", message);
+		console.error("Contact API unexpected error:", message);
 		return NextResponse.json(
 			{ error: "An unexpected error occurred while processing your request." },
 			{ status: 500 },

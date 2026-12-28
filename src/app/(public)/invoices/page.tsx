@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { InvoiceWorkspace } from "@/components/invoices/invoice-workspace";
-import { DOMAINS, OWNER_INFO } from "@/lib/constants";
+import { InvoiceWorkspace } from "@/features/invoices/components/invoice-workspace";
+import { DOMAINS, OWNER_INFO } from "@/infra/config/site.config";
 
 export const metadata: Metadata = {
 	title: "Free Invoice & Receipt Maker for Nigerian Tech Freelancers",

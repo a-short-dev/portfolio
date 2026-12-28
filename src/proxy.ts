@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { DOMAINS } from "@/lib/constants";
+import { DOMAINS } from "@/infra/config/site.config";
 
 const ALLOWED_ORIGINS = new Set([
 	DOMAINS.canonical,

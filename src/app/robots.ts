@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { DOMAINS } from "@/lib/constants";
+import { DOMAINS } from "@/infra/config/site.config";
 
 const DISALLOW = ["/api/", "/login", "/get-token", "/dev", "/client"];
 

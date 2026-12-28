@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { OWNER_INFO } from "@/lib/constants";
+import { OWNER_INFO } from "@/infra/config/site.config";
 
 export default function manifest(): MetadataRoute.Manifest {
 	return {

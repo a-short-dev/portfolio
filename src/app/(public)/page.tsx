@@ -1,8 +1,8 @@
 // Server Component — statically prerendered for Edge CDN speed
 
-import { PortfolioExperience } from "@/components/layout/portfolio-experience";
-import { Projects } from "@/data/projects";
-import { DOMAINS, OWNER_INFO, SOCIAL_LINKS } from "@/lib/constants";
+import { PortfolioExperience } from "@/features/portfolio/components/portfolio-experience";
+import { Projects } from "@/features/portfolio/portfolio.data";
+import { DOMAINS, OWNER_INFO, SOCIAL_LINKS } from "@/infra/config/site.config";
 
 const structuredDataGraph = {
 	"@context": "https://schema.org",

@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Toaster } from "sonner";
-import { DOMAINS, OWNER_INFO } from "@/lib/constants";
+import { DOMAINS, OWNER_INFO } from "@/infra/config/site.config";
 import "./globals.css";
 
 const sansFont = localFont({
