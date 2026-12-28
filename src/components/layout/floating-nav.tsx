@@ -1,21 +1,13 @@
 "use client";
 
 import { motion, useScroll, useSpring } from "framer-motion";
-import {
-	ArrowUpRight,
-	MessageSquareText,
-	Snowflake,
-	Volume2,
-	VolumeX,
-} from "lucide-react";
+import { ArrowUpRight, MessageSquareText, Snowflake } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export interface FloatingNavProps {
 	readonly snowOn: boolean;
 	readonly onToggleSnow: () => void;
-	readonly audioOn: boolean;
-	readonly onToggleAudio: () => void;
 	readonly onOpenContact: () => void;
 	readonly onOpenAssistant: () => void;
 }
@@ -39,8 +31,6 @@ function formatLagosTime(): string {
 export function FloatingNav({
 	snowOn,
 	onToggleSnow,
-	audioOn,
-	onToggleAudio,
 	onOpenContact,
 	onOpenAssistant,
 }: FloatingNavProps) {
@@ -186,7 +176,7 @@ export function FloatingNav({
 						<span className="hidden sm:inline">Ask AI</span>
 					</button>
 
-					{/* Snow & Audio Controls */}
+					{/* Snow Control */}
 					<button
 						type="button"
 						onClick={onToggleSnow}
@@ -200,25 +190,6 @@ export function FloatingNav({
 						}`}
 					>
 						<Snowflake className="size-3.5" aria-hidden="true" />
-					</button>
-
-					<button
-						type="button"
-						onClick={onToggleAudio}
-						aria-pressed={audioOn}
-						aria-label={audioOn ? "Mute sound" : "Enable sound"}
-						title={audioOn ? "Sound: On" : "Sound: Off"}
-						className={`atelier-press inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border transition-colors ${
-							audioOn
-								? "border-[var(--gold-ring)] bg-[var(--gold-tint)] text-[var(--gold-soft)]"
-								: "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]"
-						}`}
-					>
-						{audioOn ? (
-							<Volume2 className="size-3.5" aria-hidden="true" />
-						) : (
-							<VolumeX className="size-3.5" aria-hidden="true" />
-						)}
 					</button>
 				</div>
 			</nav>

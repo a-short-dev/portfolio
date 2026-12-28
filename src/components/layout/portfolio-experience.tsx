@@ -19,7 +19,6 @@ import { tactileFoley } from "@/lib/audio/tactile-foley";
 
 export function PortfolioExperience() {
 	const [snowOn, setSnowOn] = useState(true);
-	const [audioOn, setAudioOn] = useState(false);
 	const [activeStack, setActiveStack] = useState<StackAreaId>("backend");
 	const [activeProject, setActiveProject] = useState<ProjectCaseStudy | null>(
 		null,
@@ -39,13 +38,7 @@ export function PortfolioExperience() {
 	}, []);
 
 	function handleToggleSnow() {
-		tactileFoley.playSwitchClick();
 		setSnowOn((prev) => !prev);
-	}
-
-	function handleToggleAudio() {
-		const next = tactileFoley.setEnabled(!audioOn);
-		setAudioOn(next);
 	}
 
 	function handleOpenDossier(project: ProjectCaseStudy) {
@@ -71,7 +64,13 @@ export function PortfolioExperience() {
 	}
 
 	return (
-		<div className="relative min-h-dvh overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
+		<div className="atelier-canvas relative min-h-dvh overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
+			{/* Subtle Tactile Matte Stone Micro-Grain */}
+			<div
+				aria-hidden="true"
+				className="atelier-grain no-print pointer-events-none fixed inset-0 z-0"
+			/>
+
 			{/* Seasonal Snowfall behind content typography (toggleable via dock) */}
 			<WinterSnowCanvas enabled={snowOn} />
 
@@ -85,14 +84,12 @@ export function PortfolioExperience() {
 			<FloatingNav
 				snowOn={snowOn}
 				onToggleSnow={handleToggleSnow}
-				audioOn={audioOn}
-				onToggleAudio={handleToggleAudio}
 				onOpenContact={handleOpenContact}
 				onOpenAssistant={handleOpenAssistant}
 			/>
 
-			{/* Open, Airy Centered Reading Column */}
-			<div className="relative z-10 mx-auto min-h-dvh max-w-[58rem] px-6 sm:px-12 md:px-16">
+			{/* Open, Airy Centered Reading Column with Quiet Architectural Framing Rails */}
+			<div className="relative z-10 mx-auto min-h-dvh max-w-[58rem] px-6 sm:px-12 md:border-x md:border-[var(--rail)] md:px-16">
 				<main>
 					<IntroBlock
 						onOpenContact={handleOpenContact}

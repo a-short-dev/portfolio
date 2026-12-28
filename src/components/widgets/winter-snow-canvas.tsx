@@ -48,17 +48,17 @@ export function WinterSnowCanvas({ enabled }: WinterSnowCanvasProps) {
 		}
 		resize();
 
-		const count = width < 640 ? 38 : 68;
+		const count = width < 640 ? 34 : 60;
 		const flakes: Flake[] = Array.from({ length: count }, () => {
 			const depth = Math.random(); // 0 = far, 1 = foreground bokeh
 			return {
 				x: Math.random() * width,
 				y: Math.random() * height,
-				radius: 0.9 + depth * 2.4,
-				speedY: 0.28 + depth * 0.72,
-				drift: 0.18 + Math.random() * 0.42,
+				radius: 0.8 + depth * 2.0,
+				speedY: 0.14 + depth * 0.34,
+				drift: 0.1 + Math.random() * 0.24,
 				phase: Math.random() * Math.PI * 2,
-				opacity: 0.14 + depth * 0.34,
+				opacity: 0.12 + depth * 0.28,
 				isGold: Math.random() < 0.24,
 				depth,
 			};
@@ -70,7 +70,7 @@ export function WinterSnowCanvas({ enabled }: WinterSnowCanvasProps) {
 
 		function draw() {
 			if (!ctx || paused) return;
-			t += 0.008;
+			t += 0.0045;
 			ctx.clearRect(0, 0, width, height);
 
 			for (const f of flakes) {

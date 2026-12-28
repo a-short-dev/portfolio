@@ -84,6 +84,29 @@
 	}
 }
 
+/* Subtle brushed-obsidian canvas sheen + matte stone micro-grain */
+.atelier-canvas {
+	background-image:
+		radial-gradient(
+			1100px 520px at 50% -120px,
+			rgba(212, 175, 55, 0.045),
+			transparent 70%
+		),
+		repeating-linear-gradient(
+			to bottom,
+			transparent 0px,
+			transparent 71px,
+			rgba(255, 255, 255, 0.014) 71px,
+			rgba(255, 255, 255, 0.014) 72px
+		);
+}
+
+.atelier-grain {
+	opacity: 0.038;
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size: 180px 180px;
+}
+
 /* Warm brushed gold inline link underline */
 .gold-link {
 	color: var(--gold-soft);
