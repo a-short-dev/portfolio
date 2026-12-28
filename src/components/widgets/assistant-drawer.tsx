@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { MessageSquareText, Send, X } from "lucide-react";
+import { Send, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import type { Message } from "@/components/chat/types";
@@ -226,138 +226,120 @@ export function AssistantDrawer({
 	}
 
 	return (
-		<>
-			{/* Quiet Floating Pill */}
-			<button
-				type="button"
-				onClick={() => onOpenChange(!isOpen)}
-				aria-expanded={isOpen}
-				aria-label={isOpen ? "Close assistant" : "Ask about Leke"}
-				className="atelier-press fixed right-5 bottom-5 z-40 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--gold-ring)] bg-[var(--surface)]/95 px-4 text-xs font-medium text-[var(--ink)] backdrop-blur-md hover:border-[var(--gold)] sm:right-6 sm:bottom-6"
-			>
-				<MessageSquareText
-					className="size-4 text-[var(--gold-soft)]"
-					aria-hidden="true"
-				/>
-				<span>Ask AI</span>
-			</button>
-
-			{/* Drawer */}
-			<AnimatePresence>
-				{isOpen ? (
-					<motion.div
-						key="assistant-panel"
-						initial={{ opacity: 0, y: 14, scale: 0.98 }}
-						animate={{ opacity: 1, y: 0, scale: 1 }}
-						exit={{ opacity: 0, y: 14, scale: 0.98 }}
-						transition={{ duration: 0.22, ease: EASE_OUT }}
-						className="fixed inset-x-3 bottom-20 z-50 flex h-[68dvh] max-h-[520px] flex-col overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl sm:inset-x-auto sm:right-6 sm:w-[400px]"
-						role="dialog"
-						aria-label="Engineering Briefing Assistant"
-					>
-						{/* Header */}
-						<div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg)] px-4 py-3">
-							<div className="flex items-center gap-2 text-xs">
-								<span
-									className="inline-block size-2 rounded-full bg-[var(--status-ok)]"
-									aria-hidden="true"
-								/>
-								<span className="font-medium text-[var(--ink)]">
-									Portfolio Assistant
-								</span>
-							</div>
-							<button
-								type="button"
-								onClick={() => onOpenChange(false)}
-								aria-label="Close assistant"
-								className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
-							>
-								<X className="size-4" aria-hidden="true" />
-							</button>
+		<AnimatePresence>
+			{isOpen ? (
+				<motion.div
+					key="assistant-panel"
+					initial={{ opacity: 0, y: 14, scale: 0.98 }}
+					animate={{ opacity: 1, y: 0, scale: 1 }}
+					exit={{ opacity: 0, y: 14, scale: 0.98 }}
+					transition={{ duration: 0.22, ease: EASE_OUT }}
+					className="fixed inset-x-3 bottom-20 z-50 flex h-[68dvh] max-h-[520px] flex-col overflow-hidden rounded-[14px] border border-[var(--border-strong)] bg-[var(--surface)] shadow-2xl sm:inset-x-auto sm:right-6 sm:w-[400px]"
+					role="dialog"
+					aria-label="Engineering Briefing Assistant"
+				>
+					{/* Header */}
+					<div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg)] px-4 py-3">
+						<div className="flex items-center gap-2 text-xs">
+							<span
+								className="inline-block size-2 rounded-full bg-[var(--status-ok)]"
+								aria-hidden="true"
+							/>
+							<span className="font-medium text-[var(--ink)]">
+								Portfolio Assistant
+							</span>
 						</div>
+						<button
+							type="button"
+							onClick={() => onOpenChange(false)}
+							aria-label="Close assistant"
+							className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
+						>
+							<X className="size-4" aria-hidden="true" />
+						</button>
+					</div>
 
-						{/* Messages */}
-						<div className="flex-1 space-y-3.5 overflow-y-auto p-4 text-sm">
-							{messages.map((msg) => {
-								if (!msg.isUser && msg.content === "" && msg.isStreaming) {
-									return null;
-								}
-								return (
+					{/* Messages */}
+					<div className="atelier-scroll flex-1 space-y-3.5 overflow-y-auto p-4 text-sm">
+						{messages.map((msg) => {
+							if (!msg.isUser && msg.content === "" && msg.isStreaming) {
+								return null;
+							}
+							return (
+								<div
+									key={msg.id}
+									className={`flex flex-col ${
+										msg.isUser ? "items-end" : "items-start"
+									}`}
+								>
 									<div
-										key={msg.id}
-										className={`flex flex-col ${
-											msg.isUser ? "items-end" : "items-start"
+										className={`max-w-[88%] rounded-[12px] border px-3.5 py-2.5 leading-relaxed ${
+											msg.isUser
+												? "border-[var(--gold)] bg-[var(--gold)] font-medium text-[var(--gold-fg)]"
+												: "border-[var(--border-subtle)] bg-[var(--bg)] text-[var(--ink)]"
 										}`}
 									>
-										<div
-											className={`max-w-[88%] rounded-[12px] border px-3.5 py-2.5 leading-relaxed ${
-												msg.isUser
-													? "border-[var(--gold)] bg-[var(--gold)] font-medium text-[var(--gold-fg)]"
-													: "border-[var(--border-subtle)] bg-[var(--bg)] text-[var(--ink)]"
-											}`}
-										>
-											{msg.content}
-										</div>
-										{msg.hasWhatsAppOption ? (
-											<button
-												type="button"
-												onClick={() => {
-													onOpenChange(false);
-													onOpenContact();
-												}}
-												className="mt-2 text-xs text-[var(--gold-soft)] hover:underline"
-											>
-												Open Contact Form →
-											</button>
-										) : null}
+										{msg.content}
 									</div>
-								);
-							})}
-
-							{messages.length === 1 && !isLoading ? (
-								<div className="grid grid-cols-1 gap-2 pt-1">
-									{SUGGESTED_PROMPTS.map((prompt) => (
+									{msg.hasWhatsAppOption ? (
 										<button
-											key={prompt}
 											type="button"
-											onClick={() => void sendPrompt(prompt)}
-											className="cursor-pointer rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg)] px-3 py-2 text-left text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--gold-ring)] hover:text-[var(--ink)]"
+											onClick={() => {
+												onOpenChange(false);
+												onOpenContact();
+											}}
+											className="mt-2 text-xs text-[var(--gold-soft)] hover:underline"
 										>
-											{prompt}
+											Open Contact Form →
 										</button>
-									))}
+									) : null}
 								</div>
-							) : null}
+							);
+						})}
 
-							<div ref={messagesEndRef} />
-						</div>
+						{messages.length === 1 && !isLoading ? (
+							<div className="grid grid-cols-1 gap-2 pt-1">
+								{SUGGESTED_PROMPTS.map((prompt) => (
+									<button
+										key={prompt}
+										type="button"
+										onClick={() => void sendPrompt(prompt)}
+										className="cursor-pointer rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg)] px-3 py-2 text-left text-xs text-[var(--ink-muted)] transition-colors hover:border-[var(--gold-ring)] hover:text-[var(--ink)]"
+									>
+										{prompt}
+									</button>
+								))}
+							</div>
+						) : null}
 
-						{/* Input */}
-						<form
-							onSubmit={handleSubmit}
-							className="flex items-center gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg)] p-3"
+						<div ref={messagesEndRef} />
+					</div>
+
+					{/* Input */}
+					<form
+						onSubmit={handleSubmit}
+						className="flex items-center gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg)] p-3"
+					>
+						<input
+							ref={inputRef}
+							type="text"
+							value={inputMessage}
+							onChange={(e) => setInputMessage(e.target.value)}
+							placeholder="Ask about stack, projects, or roles..."
+							disabled={isLoading}
+							className="min-h-10 flex-1 bg-transparent px-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:outline-none"
+						/>
+						<button
+							type="submit"
+							disabled={!inputMessage.trim() || isLoading}
+							aria-label="Send question"
+							className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-[var(--gold)] text-[var(--gold-fg)] disabled:cursor-not-allowed disabled:opacity-40"
 						>
-							<input
-								ref={inputRef}
-								type="text"
-								value={inputMessage}
-								onChange={(e) => setInputMessage(e.target.value)}
-								placeholder="Ask about stack, projects, or roles..."
-								disabled={isLoading}
-								className="min-h-10 flex-1 bg-transparent px-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:outline-none"
-							/>
-							<button
-								type="submit"
-								disabled={!inputMessage.trim() || isLoading}
-								aria-label="Send question"
-								className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-[var(--gold)] text-[var(--gold-fg)] disabled:cursor-not-allowed disabled:opacity-40"
-							>
-								<Send className="size-4" aria-hidden="true" />
-							</button>
-						</form>
-					</motion.div>
-				) : null}
-			</AnimatePresence>
-		</>
+							<Send className="size-4" aria-hidden="true" />
+						</button>
+					</form>
+				</motion.div>
+			) : null}
+		</AnimatePresence>
 	);
 }

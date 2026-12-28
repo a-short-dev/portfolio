@@ -140,7 +140,7 @@ export function WinterSnowCanvas({ enabled }: WinterSnowCanvasProps) {
 	return (
 		<div
 			aria-hidden="true"
-			className="pointer-events-none fixed inset-0 z-20 overflow-hidden"
+			className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-75"
 		>
 			<canvas ref={canvasRef} className="h-full w-full" />
 		</div>

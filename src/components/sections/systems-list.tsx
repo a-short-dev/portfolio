@@ -44,9 +44,14 @@ export function SystemsList({ onSelectProject }: SystemsListProps) {
 		<section id="systems" className="py-10 sm:py-14">
 			{/* Section Header + Inline Sliding Gold Filter Pills */}
 			<div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-				<h2 className="text-base font-semibold tracking-tight text-[var(--ink)]">
-					Selected Projects
-				</h2>
+				<div className="flex items-baseline gap-3">
+					<h2 className="text-base font-semibold tracking-tight text-[var(--ink)]">
+						Selected Projects
+					</h2>
+					<span className="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
+						{String(visible.length).padStart(2, "0")}
+					</span>
+				</div>
 
 				<div
 					role="tablist"
@@ -62,9 +67,9 @@ export function SystemsList({ onSelectProject }: SystemsListProps) {
 								role="tab"
 								aria-selected={active}
 								onClick={() => handleFilter(item.id)}
-								className={`relative min-h-8 cursor-pointer rounded-full px-3 text-xs transition-colors ${
+								className={`relative min-h-8 cursor-pointer rounded-full px-3 text-xs font-medium transition-colors ${
 									active
-										? "font-medium text-[var(--gold-fg)]"
+										? "text-[var(--gold-fg)]"
 										: "text-[var(--ink-muted)] hover:text-[var(--ink)]"
 								}`}
 							>
@@ -82,24 +87,27 @@ export function SystemsList({ onSelectProject }: SystemsListProps) {
 				</div>
 			</div>
 
-			{/* Tactile Borderless Hover-Tilt Rows with Contextual Focus-Blur */}
-			<div className="group/list divide-y divide-[var(--border-subtle)]">
-				{visible.map((project) => (
+			{/* Numbered Full-Width Clickable Rows — Zero Truncation, Clean Hover Lift */}
+			<div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+				{visible.map((project, idx) => (
 					<button
 						key={project.slug}
 						type="button"
 						onClick={() => onSelectProject(project)}
-						className="group/row system-row-focus flex min-h-16 w-full cursor-pointer flex-col gap-2 py-4 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+						className="group/row flex w-full cursor-pointer items-center justify-between gap-4 px-2 py-4 text-left transition-colors hover:bg-[var(--surface)]/80 focus-visible:bg-[var(--surface)]/80 sm:px-3"
 					>
-						<div className="flex min-w-0 items-center gap-4">
-							{/* Crisp Micro-Thumbnail */}
-							<div className="system-row-thumb relative h-9 w-14 shrink-0 overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)]">
+						<div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+							<span className="hidden w-5 shrink-0 font-mono text-xs tabular-nums text-[var(--ink-muted)]/70 sm:inline">
+								{String(idx + 1).padStart(2, "0")}
+							</span>
+
+							<div className="system-row-thumb relative h-10 w-14 shrink-0 overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] sm:h-11 sm:w-16">
 								{project.img ? (
 									<Image
 										src={project.img}
 										alt={project.title}
 										fill
-										sizes="56px"
+										sizes="64px"
 										className="object-cover object-top"
 									/>
 								) : (
@@ -109,25 +117,22 @@ export function SystemsList({ onSelectProject }: SystemsListProps) {
 								)}
 							</div>
 
-							<div className="system-row-title min-w-0">
-								<span className="block truncate text-[15.5px] font-medium text-[var(--ink)]">
+							<div className="min-w-0 space-y-0.5">
+								<span className="system-row-title block text-[15.5px] font-medium leading-snug text-[var(--ink)]">
 									{project.title}
 								</span>
-								<span className="block text-xs leading-relaxed text-[var(--ink-muted)] sm:hidden">
+								<span className="block text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
 									{project.oneLiner}
 								</span>
 							</div>
 						</div>
 
-						<div className="hidden items-center gap-4 sm:flex sm:min-w-0 sm:justify-end">
-							<span className="truncate text-sm text-[var(--ink-muted)]">
-								{project.oneLiner}
-							</span>
-							<span className="shrink-0 font-mono text-xs tabular-nums text-[var(--ink-muted)]/70">
+						<div className="flex shrink-0 items-center gap-3 pl-2">
+							<span className="hidden font-mono text-xs tabular-nums text-[var(--ink-muted)] sm:inline">
 								{project.year}
 							</span>
 							<ArrowUpRight
-								className="size-4 shrink-0 text-[var(--ink-muted)] transition-colors group-hover/row:text-[var(--gold-soft)]"
+								className="size-4 shrink-0 text-[var(--ink-muted)] transition-transform duration-200 group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5 group-hover/row:text-[var(--gold-soft)]"
 								aria-hidden="true"
 							/>
 						</div>

@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
 		rules: [
 			{
 				userAgent: "*",
-				allow: ["/", "/llms.txt"],
+				allow: ["/", "/invoices", "/llms.txt"],
 				disallow: DISALLOW,
 			},
 			// AI Search & Agent Crawlers — explicitly welcome on public portfolio & llms.txt
@@ -24,7 +24,7 @@ export default function robots(): MetadataRoute.Robots {
 					"PerplexityBot",
 					"Applebot-Extended",
 				],
-				allow: ["/", "/llms.txt"],
+				allow: ["/", "/invoices", "/llms.txt"],
 				disallow: DISALLOW,
 			},
 		],

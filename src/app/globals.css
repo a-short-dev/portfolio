@@ -21,6 +21,8 @@
 	--gold-tint: rgba(212, 175, 55, 0.09);
 
 	--status-ok: #34d399;
+	--status-warn: #f59e0b;
+	--status-error: #f87171;
 
 	/* Disciplined radius scale */
 	--radius-sm: 6px;
@@ -53,7 +55,7 @@
 		color: var(--ink);
 		color-scheme: dark;
 		overflow-x: clip;
-		scroll-padding-top: 4rem;
+		scroll-padding-top: 4.5rem;
 	}
 
 	body {
@@ -107,28 +109,25 @@
 	transform: scale(0.975);
 }
 
-/* Tactile hover-tilt project rows (inspired by Honour's physical feel) */
+/* Clean hover lift for project rows (zero sibling blur, zero layout shift) */
 .system-row-thumb {
 	transition:
-		transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
-		border-color 220ms ease;
+		transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 200ms ease;
 }
 
 .system-row-title {
-	transition:
-		transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
-		color 200ms ease;
+	transition: color 180ms ease;
 }
 
 .group\/row:hover .system-row-thumb,
 .group\/row:focus-visible .system-row-thumb {
-	transform: scale(1.42) rotate(-5deg);
+	transform: scale(1.08);
 	border-color: var(--gold);
 }
 
 .group\/row:hover .system-row-title,
 .group\/row:focus-visible .system-row-title {
-	transform: translateX(8px);
 	color: var(--gold-soft);
 }
 
@@ -193,27 +192,15 @@
 	);
 }
 
-/* Contextual focus-blur for project list siblings on hover */
-.system-row-focus {
-	transition:
-		opacity 240ms ease,
-		filter 240ms ease;
+/* Custom subtle scrollbars for page & inner drawers */
+.atelier-scroll {
+	scrollbar-width: thin;
+	scrollbar-color: var(--border-strong) transparent;
 }
 
-.group\/list:hover .system-row-focus {
-	opacity: 0.42;
-	filter: blur(1.2px);
-}
-
-.group\/list .system-row-focus:hover,
-.group\/list .system-row-focus:focus-visible {
-	opacity: 1;
-	filter: blur(0px);
-}
-
-/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
 	width: 6px;
+	height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -225,21 +212,59 @@
 	border-radius: 999px;
 }
 
+/* Print-exact A4 export for /invoices */
+@page {
+	size: A4 portrait;
+	margin: 10mm;
+}
+
+@media print {
+	html,
+	body {
+		background: #ffffff !important;
+		color: #111111 !important;
+		-webkit-print-color-adjust: exact !important;
+		print-color-adjust: exact !important;
+		overflow: visible !important;
+	}
+
+	.no-print {
+		display: none !important;
+	}
+
+	.invoice-print-host {
+		padding: 0 !important;
+		margin: 0 !important;
+		max-width: none !important;
+		width: 100% !important;
+		display: block !important;
+	}
+
+	.invoice-print-sheet {
+		box-shadow: none !important;
+		border: none !important;
+		border-radius: 0 !important;
+		margin: 0 !important;
+		width: 100% !important;
+		max-width: none !important;
+		min-height: auto !important;
+	}
+
+	.invoice-avoid-break {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.atelier-press,
 	.gold-link,
 	.system-row-thumb,
 	.system-row-title,
-	.system-row-focus,
 	.kinetic-char {
 		transition: none;
 	}
-	.group\/list:hover .system-row-focus {
-		opacity: 1;
-		filter: none;
-	}
 	.group\/row:hover .system-row-thumb,
-	.group\/row:hover .system-row-title,
 	.group\/kinetic:hover .kinetic-char-top,
 	.group\/kinetic:hover .kinetic-char-bot {
 		transform: none;

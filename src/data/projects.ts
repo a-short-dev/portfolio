@@ -227,21 +227,27 @@ export const Projects: readonly ProjectCaseStudy[] = [
 	},
 ];
 
+export type StackAreaId = "backend" | "data" | "frontend" | "infra" | "ai";
+
 export interface StackArea {
-	readonly id: "backend" | "data" | "frontend" | "infra";
+	readonly id: StackAreaId;
+	readonly index: string;
 	readonly label: string;
 	readonly summary: string;
 	readonly proof: string;
+	readonly proofSlugs: readonly string[];
 	readonly tools: readonly string[];
 }
 
 export const STACK_AREAS: readonly StackArea[] = [
 	{
 		id: "backend",
+		index: "01",
 		label: "Backend & APIs",
 		summary:
-			"My core strength—building reliable Go services, type-safe REST and streaming APIs, strict input validation, and clean server logic that teams can maintain with confidence.",
+			"My core strength—building reliable Go services, type-safe REST and streaming APIs, custom PHP/WordPress plugins, strict input validation, and clean server logic teams can maintain with confidence.",
 		proof: "Applied across OpenPaaS, Doings, Techpoint Africa & NCC Tracking.",
+		proofSlugs: ["openpaas", "doings", "businessfront-techpoint"],
 		tools: [
 			"Go",
 			"Node.js",
@@ -249,15 +255,18 @@ export const STACK_AREAS: readonly StackArea[] = [
 			"TypeScript",
 			"Python",
 			"PHP / Laravel",
+			"WordPress Plugins",
 			"Rust",
 		],
 	},
 	{
 		id: "data",
+		index: "02",
 		label: "Data & Security",
 		summary:
 			"Well-indexed relational schemas, PostgreSQL row-level security, cursor pagination, Redis caching, and AES-256-GCM encryption to protect sensitive user and business data.",
 		proof: "Applied across Doings, Flexiti & Oyo State Crime Alert.",
+		proofSlugs: ["doings", "flexiti", "oyo-ncc-systems"],
 		tools: [
 			"PostgreSQL",
 			"Prisma",
@@ -269,25 +278,30 @@ export const STACK_AREAS: readonly StackArea[] = [
 	},
 	{
 		id: "frontend",
-		label: "Web & Mobile UI",
+		index: "03",
+		label: "Web, Mobile & WordPress",
 		summary:
-			"Responsive web and mobile applications built with React 19, Next.js, native Swift (iOS), and Kotlin (Android)—keeping interfaces clear, accessible, and fast.",
-		proof: "Applied across Doings, Magic Media Studios & native mobile apps.",
+			"Responsive web apps, custom WordPress CMS builds and performance tuning, plus native Swift (iOS) and Kotlin (Android) interfaces—kept fast, clear, and accessible.",
+		proof:
+			"Applied across Doings, Techpoint Africa, Magic Media Studios & mobile apps.",
+		proofSlugs: ["doings", "businessfront-techpoint", "magic-media"],
 		tools: [
 			"React 19",
 			"Next.js 16",
 			"Tailwind CSS",
-			"Three.js",
+			"WordPress (CMS & Themes)",
 			"Framer Motion",
 			"Swift / Kotlin",
 		],
 	},
 	{
 		id: "infra",
+		index: "04",
 		label: "Cloud & Infrastructure",
 		summary:
 			"Practical infrastructure engineering: Go automation tooling, OpenResty (Nginx + Lua) routing, Docker/Podman containers, WireGuard networking, Linux servers, AWS, and CI/CD.",
 		proof: "Applied across OpenPaaS and production client deployments.",
+		proofSlugs: ["openpaas", "agbafomate"],
 		tools: [
 			"Go (IaC)",
 			"OpenResty / Lua",
@@ -298,33 +312,64 @@ export const STACK_AREAS: readonly StackArea[] = [
 			"GitHub Actions",
 		],
 	},
+	{
+		id: "ai",
+		index: "05",
+		label: "AI & Automation",
+		summary:
+			"Building practical AI systems, tool-calling agents, and business automations with both custom code and no-code platforms—connecting LLM APIs, webhooks, and structured workflows directly to real operations.",
+		proof:
+			"Applied across Agbafomate customer automation, portfolio AI assistant & internal workflow pipelines.",
+		proofSlugs: ["agbafomate"],
+		tools: [
+			"LLM APIs & Agents",
+			"RAG & Structured Outputs",
+			"n8n",
+			"Make",
+			"Zapier",
+			"Webhooks & Cron Jobs",
+			"OpenRouter / AI SDK",
+		],
+	},
 ];
 
 export interface ExperienceItem {
+	readonly index: string;
+	readonly period: string;
 	readonly role: string;
 	readonly org: string;
 	readonly outcome: string;
+	readonly focus: readonly string[];
 	readonly url?: string;
 }
 
 export const EXPERIENCE_HIGHLIGHTS: readonly ExperienceItem[] = [
 	{
+		index: "01",
+		period: "2024 – 2025",
 		role: "Full-Stack PHP Developer (6 mos.) & Freelance Contractor",
 		org: "Businessfront (Techpoint Africa)",
 		outcome:
-			"Built custom WordPress and PHP plugins, editorial workflows, and third-party integrations for high-traffic publications.",
+			"Built custom WordPress plugins, PHP backend integrations, CMS performance improvements, and editorial workflows for high-traffic publications.",
+		focus: ["WordPress", "PHP", "MySQL", "Edge Caching"],
 		url: "https://businessfront.com",
 	},
 	{
-		role: "Full-Stack & Mobile Software Engineer",
+		index: "02",
+		period: "2023 – Present",
+		role: "Full-Stack, Mobile & AI Automation Engineer",
 		org: "Client & Product Engineering",
 		outcome:
-			"Delivered end-to-end web, finance, business operations, and 3D applications including Doings, Flexiti, Agbafomate, and Magic Media.",
+			"Delivered end-to-end web, finance, business operations, and AI-assisted applications including Doings, Flexiti, Agbafomate, and Magic Media—plus code and no-code workflow automations.",
+		focus: ["Next.js", "PostgreSQL", "Swift / Kotlin", "n8n & LLM APIs"],
 	},
 	{
+		index: "03",
+		period: "2023 – 2026",
 		role: "Backend & Systems Engineer",
 		org: "Infrastructure, Telecom & Public Safety",
 		outcome:
 			"Built the Oyo State Crime Alert backend, real-time Python lookup pipelines for NCC Tracking, and Go deployment automation tooling.",
+		focus: ["Go (IaC)", "Python", "Laravel", "OpenResty / Docker"],
 	},
 ];

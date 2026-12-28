@@ -10,12 +10,17 @@ import { AssistantDrawer } from "@/components/widgets/assistant-drawer";
 import { ContactDrawer } from "@/components/widgets/contact-drawer";
 import { ProjectDossierDrawer } from "@/components/widgets/project-dossier-drawer";
 import { WinterSnowCanvas } from "@/components/widgets/winter-snow-canvas";
-import { type ProjectCaseStudy, Projects } from "@/data/projects";
+import {
+	type ProjectCaseStudy,
+	Projects,
+	type StackAreaId,
+} from "@/data/projects";
 import { tactileFoley } from "@/lib/audio/tactile-foley";
 
 export function PortfolioExperience() {
 	const [snowOn, setSnowOn] = useState(true);
 	const [audioOn, setAudioOn] = useState(false);
+	const [activeStack, setActiveStack] = useState<StackAreaId>("backend");
 	const [activeProject, setActiveProject] = useState<ProjectCaseStudy | null>(
 		null,
 	);
@@ -58,41 +63,50 @@ export function PortfolioExperience() {
 		setAssistantOpen(true);
 	}
 
+	function handleJumpToStack(areaId: StackAreaId) {
+		tactileFoley.playSwitchClick();
+		setActiveStack(areaId);
+		const el = document.getElementById("stack");
+		el?.scrollIntoView({ behavior: "smooth", block: "start" });
+	}
+
 	return (
 		<div className="relative min-h-dvh overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
-			{/* Seasonal Christmas Snowfall (toggleable via FloatingNav) */}
+			{/* Seasonal Snowfall behind content typography (toggleable via dock) */}
 			<WinterSnowCanvas enabled={snowOn} />
 
-			{/* Progressive Top & Bottom Depth-Blur Edge Masks */}
-			<div
-				aria-hidden="true"
-				className="edge-blur-top pointer-events-none fixed top-0 right-0 left-0 z-30 h-24 sm:h-28"
-			/>
+			{/* Subtle Bottom Depth-Blur Edge Mask above the Floating Command Dock */}
 			<div
 				aria-hidden="true"
 				className="edge-blur-bottom pointer-events-none fixed right-0 bottom-0 left-0 z-30 h-20 sm:h-24"
 			/>
 
-			{/* Floating Obsidian & Gold Top Capsule Navbar */}
+			{/* Editorial Top Masthead + Floating Bottom Command Dock */}
 			<FloatingNav
 				snowOn={snowOn}
 				onToggleSnow={handleToggleSnow}
 				audioOn={audioOn}
 				onToggleAudio={handleToggleAudio}
 				onOpenContact={handleOpenContact}
+				onOpenAssistant={handleOpenAssistant}
 			/>
 
 			{/* Open, Airy Centered Reading Column */}
-			<div className="relative z-10 mx-auto min-h-dvh max-w-[54rem] px-6 sm:px-12 md:px-16">
+			<div className="relative z-10 mx-auto min-h-dvh max-w-[58rem] px-6 sm:px-12 md:px-16">
 				<main>
 					<IntroBlock
 						onOpenContact={handleOpenContact}
 						onOpenAssistant={handleOpenAssistant}
+						onJumpToStack={handleJumpToStack}
 					/>
 
 					<SystemsList onSelectProject={handleOpenDossier} />
 
-					<StackSection />
+					<StackSection
+						activeId={activeStack}
+						onChangeActive={setActiveStack}
+						onSelectProject={handleOpenDossier}
+					/>
 				</main>
 
 				<HireFooter onOpenContact={handleOpenContact} />

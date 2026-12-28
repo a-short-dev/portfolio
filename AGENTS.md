@@ -11,18 +11,19 @@ Before writing or modifying code, consult:
 
 ## Directory Structure Standards
 *   **Routing Directory (`src/app`)**: Must remain strictly dedicated to routing and Next.js page definitions (`page.tsx`, `layout.tsx`, `route.ts`, etc.).
-*   **No Components in App**: Never create custom React components inside `src/app`. Place them under `src/components/layout/`, `src/components/sections/`, `src/components/widgets/`, or `src/components/ui/`.
+*   **No Components in App**: Never create custom React components inside `src/app`. Place them under `src/components/layout/`, `src/components/sections/`, `src/components/widgets/`, `src/components/ui/`, or `src/components/invoices/`.
 *   **Absolute Imports**: Always use absolute `@/` path aliases for importing modules across directories.
 
 ## Component Organization
 *   **`src/components/layout/`**: Shell & navigation (`PortfolioExperience`, `FloatingNav`).
 *   **`src/components/sections/`**: Compact editorial bands (`IntroBlock`, `SystemsList`, `StackSection`, `HireFooter`).
-*   **`src/components/widgets/`**: Interactive tools & drawers (`GoldCoreCanvas`, `WinterSnowCanvas`, `AnimatedSignature`, `SpotifyPulse`, `EngineerPass`, `ProjectDossierDrawer`, `ContactDrawer`, `AssistantDrawer`).
+*   **`src/components/widgets/`**: Interactive tools & drawers (`WinterSnowCanvas`, `AnimatedSignature`, `SpotifyPulse`, `EngineerPass`, `ProjectDossierDrawer`, `ContactDrawer`, `AssistantDrawer`).
+*   **`src/components/invoices/`**: Free Nigerian-tailored Invoice & Receipt Maker (`InvoiceWorkspace`, `InvoiceEditor`, `InvoicePaper`) backed by pure logic in `src/lib/invoices/`.
 *   **`src/components/ui/`**: Reusable visual blocks (`KineticButton`, `ProjectPlate`).
 
 ## Performance & Hydration
-*   Keep route files free of `"use client"` directives to leverage React Server Components (RSC) for fast first paint.
-*   Dynamically load client-only WebGL components (`GoldCoreCanvas`) with `{ ssr: false }`.
+*   Keep route files (`src/app/**/page.tsx`) free of `"use client"` directives to leverage React Server Components (RSC) and static prerendering for fast first paint.
+*   Keep hero and core landing sections free of heavy WebGL bundles so initial hydration stays instant and main-thread jank stays at zero.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

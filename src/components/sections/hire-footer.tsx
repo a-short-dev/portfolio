@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import { KineticButton } from "@/components/ui/kinetic-button";
@@ -110,6 +111,9 @@ export function HireFooter({ onOpenContact }: HireFooterProps) {
 						>
 							WhatsApp
 						</a>
+						<Link href="/invoices" className="gold-link">
+							Free Invoice &amp; Receipt Maker
+						</Link>
 					</div>
 				</div>
 

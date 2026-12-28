@@ -25,7 +25,7 @@ export async function isRateLimited(
 	clientIP: string,
 	actionKey = "chat",
 	limit = MAX_REQUESTS_PER_WINDOW,
-	windowMs = RATE_LIMIT_WINDOW
+	windowMs = RATE_LIMIT_WINDOW,
 ): Promise<boolean> {
 	// Skip rate limit checks in local development if redis is not configured
 	if (!process.env.KV_REST_API_URL && process.env.NODE_ENV === "development") {

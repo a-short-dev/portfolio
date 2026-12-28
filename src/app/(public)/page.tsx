@@ -12,7 +12,7 @@ const structuredDataGraph = {
 			"@id": `${DOMAINS.canonical}/#profilepage`,
 			url: DOMAINS.canonical,
 			name: `${OWNER_INFO.name} — ${OWNER_INFO.title}`,
-			dateModified: "2026-12-27",
+			dateModified: "2026-12-28",
 			mainEntity: { "@id": `${DOMAINS.canonical}/#person` },
 		},
 		{
@@ -21,7 +21,7 @@ const structuredDataGraph = {
 			url: DOMAINS.canonical,
 			name: OWNER_INFO.name,
 			description:
-				"Full-Stack Software Engineer building Go Infrastructure-as-Code systems, reliable APIs, and sharp web & native mobile products.",
+				"Full-Stack Software Engineer building Go Infrastructure-as-Code systems, reliable APIs, WordPress & web/mobile products, and practical AI automations.",
 			author: { "@id": `${DOMAINS.canonical}/#person` },
 		},
 		{
@@ -31,7 +31,7 @@ const structuredDataGraph = {
 			alternateName: [OWNER_INFO.shortName, OWNER_INFO.brand],
 			jobTitle: OWNER_INFO.title,
 			description:
-				"Full-Stack Software Engineer based in Lagos building Go Infrastructure-as-Code systems, reliable backend APIs, PostgreSQL databases, and fast web & native mobile applications.",
+				"Full-Stack Software Engineer based in Lagos building Go Infrastructure-as-Code systems, reliable backend APIs, PostgreSQL databases, WordPress plugins, AI workflow automations (code & no-code), and fast web & native mobile applications.",
 			url: DOMAINS.canonical,
 			image: `${DOMAINS.canonical}/og-image.png`,
 			email: `mailto:${OWNER_INFO.email}`,
@@ -53,10 +53,14 @@ const structuredDataGraph = {
 				"Python",
 				"PHP",
 				"Laravel",
+				"WordPress",
+				"AI Systems & Automation",
+				"n8n",
+				"Make",
+				"Zapier",
 				"Rust",
 				"Swift",
 				"Kotlin",
-				"Three.js",
 				"Docker",
 				"Podman",
 				"OpenResty",

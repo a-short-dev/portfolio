@@ -1,18 +1,19 @@
 # Oluwaleke Abiodun
 
-> Full-Stack Software Engineer based in Lagos, Nigeria, seeking full-time engineering roles (remote or relocation). Strongest in backend systems and infrastructure (Go, Node.js, TypeScript, Python, PHP, PostgreSQL, Linux/Docker), paired with React/Next.js web and native Swift/Kotlin mobile development.
+> Full-Stack Software Engineer based in Lagos, Nigeria, seeking full-time engineering roles (remote or relocation). Strongest in backend systems and infrastructure (Go, Node.js, TypeScript, Python, PHP, PostgreSQL, Linux/Docker), paired with React/Next.js web, WordPress custom plugin/CMS engineering, native Swift/Kotlin mobile development, and practical AI & workflow automations (code and no-code).
 
 Canonical URL: https://oluwaleke.dev
 Contact: mailto:lakessyde@gmail.com
 
 ## Core Stack
-- **Backend & APIs:** Go, Node.js, NestJS, TypeScript, Python, PHP / Laravel, Rust
+- **Backend & APIs:** Go, Node.js, NestJS, TypeScript, Python, PHP / Laravel, WordPress custom plugins, Rust
 - **Data & Security:** PostgreSQL (RLS, indexing, cursor pagination), Prisma, MySQL, Upstash Redis, Better Auth, AES-256-GCM encryption
-- **Web & Mobile UI:** React 19, Next.js 16, Tailwind CSS, Three.js, Framer Motion, Swift (iOS/macOS), Kotlin (Android)
+- **Web, Mobile & WordPress:** React 19, Next.js 16, Tailwind CSS, WordPress (CMS, custom plugins, performance tuning), Framer Motion, Swift (iOS/macOS), Kotlin (Android)
 - **Cloud & Infrastructure:** Go deployment automation, OpenResty (Nginx + Lua) routing, Docker / Podman, WireGuard, Linux, AWS, GitHub Actions CI/CD, Vercel
+- **AI & Automation:** LLM APIs, tool-calling agents, RAG pipelines, n8n, Make, Zapier, webhooks, structured workflows
 
 ## Work History & Projects
-- **Businessfront / Techpoint Africa** (https://businessfront.com): Full-Stack PHP Developer for 6 months, followed by freelance contracting—building custom WordPress/PHP plugins and editorial integrations.
+- **Businessfront / Techpoint Africa** (https://businessfront.com): Full-Stack PHP Developer for 6 months, followed by freelance contracting—building custom WordPress/PHP plugins, CMS performance improvements, and editorial integrations.
 - **OpenPaaS** (Personal Infrastructure Engineering Project): Go-powered deployment automation and server management engine featuring OpenResty/Redis zero-downtime routing, WireGuard networking, and isolated containers.
 - **Doings** (https://usedoings.com): Mobile-first wishlist and peer-to-peer gifting web application built with Next.js 16, React 19, Prisma 7, PostgreSQL RLS, and AES-256-GCM encryption.
 - **Agbafomate** (https://laundry-saas.vercel.app/): Multi-tenant order tracking and billing software for laundry businesses (Next.js, Prisma, PostgreSQL, AI).
@@ -20,8 +21,12 @@ Contact: mailto:lakessyde@gmail.com
 - **Oyo State Crime Alert & NCC Tracking** (Internal client systems): State security reporting dashboard (PHP/Laravel, MySQL, React) and high-throughput real-time lookup pipeline (Python).
 - **Magic Media Studios** (https://magic-mediatv.vercel.app/): Interactive 3D WebGL showcase and authenticated production portal (Three.js, GSAP, Next.js, Better Auth).
 
+## Free Tools
+- **Nigerian Tech Invoice & Receipt Maker** (https://oluwaleke.dev/invoices): Free, zero-login, mobile-first invoice and receipt generator with NGN/USD/GBP/EUR payout rails, VAT 7.5% / 0% Export VAT, WHT 5%/10%, milestone deposits, team split attribution, WhatsApp sharing, and A4 PDF export.
+
 ## Links
 - Portfolio: https://oluwaleke.dev
+- Invoice & Receipt Maker: https://oluwaleke.dev/invoices
 - GitHub: https://github.com/a-short-dev
 - LinkedIn: https://www.linkedin.com/in/ashortdev/
 - X / Twitter: https://x.com/a_short_dev

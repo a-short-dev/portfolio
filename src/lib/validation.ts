@@ -15,13 +15,16 @@ export const whatsappLeadSchema = contactFormSchema.extend({
 });
 
 export const chatInputSchema = z.object({
-	message: z.string().min(1, "Message cannot be empty").max(1000, "Message is too long"),
+	message: z
+		.string()
+		.min(1, "Message cannot be empty")
+		.max(1000, "Message is too long"),
 	history: z
 		.array(
 			z.object({
 				role: z.enum(["user", "assistant"]),
 				content: z.string(),
-			})
+			}),
 		)
 		.optional(),
 });

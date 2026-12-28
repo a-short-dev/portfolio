@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 		template: `%s · ${OWNER_INFO.name}`,
 	},
 	description:
-		"Full-Stack Software Engineer based in Lagos building reliable backend infrastructure, APIs, and sharp web & native mobile products.",
+		"Full-Stack Software Engineer based in Lagos building reliable backend systems, WordPress & web/mobile products, and practical AI automations.",
 	keywords: [
 		OWNER_INFO.name,
 		OWNER_INFO.brand,
@@ -45,6 +45,10 @@ export const metadata: Metadata = {
 		"Backend Engineer",
 		"Infrastructure as Code",
 		"Go Developer",
+		"WordPress Developer",
+		"PHP Developer",
+		"AI Automation Engineer",
+		"n8n",
 		"Mobile Engineer",
 		"Next.js",
 		"React",

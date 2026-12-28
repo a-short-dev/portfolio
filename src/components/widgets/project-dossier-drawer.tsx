@@ -97,22 +97,23 @@ export function ProjectDossierDrawer({
 					>
 						{/* Top Bar */}
 						<div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-6 py-4">
-							<div className="flex items-center gap-2.5 text-xs text-[var(--ink-muted)]">
+							<div className="flex items-center gap-3 text-xs text-[var(--ink-muted)]">
 								<span className="text-[var(--gold-soft)]">
 									{project.category}
 								</span>
-								<span>·</span>
-								<span className="font-mono tabular-nums">{project.year}</span>
+								<span className="font-mono tabular-nums text-[var(--ink-muted)]">
+									{project.year}
+								</span>
 							</div>
 
 							<div className="flex items-center gap-2">
 								<button
 									type="button"
 									onClick={() => void handleShare(project)}
-									className="atelier-press inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg)] px-3 text-xs text-[var(--ink)] hover:border-[var(--border-strong)]"
+									className="atelier-press inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--ink)] hover:border-[var(--border-strong)]"
 								>
 									<Share2 className="size-3.5" aria-hidden="true" />
-									Share
+									Copy link
 								</button>
 								<button
 									type="button"
@@ -126,7 +127,7 @@ export function ProjectDossierDrawer({
 						</div>
 
 						{/* Scrollable Content */}
-						<div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
+						<div className="atelier-scroll flex-1 space-y-6 overflow-y-auto px-6 pt-6 pb-8">
 							<ProjectPlate project={project} priority />
 
 							<div>
@@ -139,7 +140,7 @@ export function ProjectDossierDrawer({
 							</div>
 
 							<div className="space-y-2">
-								<h3 className="font-mono text-xs uppercase tracking-wider text-[var(--gold-soft)]">
+								<h3 className="text-sm font-medium text-[var(--gold-soft)]">
 									Overview
 								</h3>
 								<p className="text-[15px] leading-[1.7] text-[var(--ink)]/90">
@@ -148,8 +149,8 @@ export function ProjectDossierDrawer({
 							</div>
 
 							<div className="space-y-2">
-								<h3 className="font-mono text-xs uppercase tracking-wider text-[var(--gold-soft)]">
-									What I Built
+								<h3 className="text-sm font-medium text-[var(--gold-soft)]">
+									What I built
 								</h3>
 								<p className="text-[15px] leading-[1.7] text-[var(--ink)]/90">
 									{project.solution}
@@ -157,8 +158,8 @@ export function ProjectDossierDrawer({
 							</div>
 
 							<div className="space-y-2.5">
-								<h3 className="font-mono text-xs uppercase tracking-wider text-[var(--gold-soft)]">
-									Architecture &amp; Reliability
+								<h3 className="text-sm font-medium text-[var(--gold-soft)]">
+									Architecture &amp; reliability
 								</h3>
 								<ul className="space-y-2">
 									{project.infrastructureHighlights.map((item) => (
@@ -180,7 +181,7 @@ export function ProjectDossierDrawer({
 								{project.techStack.map((tech) => (
 									<span
 										key={tech}
-										className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg)] px-3 py-1 font-mono text-xs text-[var(--ink-muted)]"
+										className="rounded-full bg-[var(--bg)] px-3 py-1 font-mono text-xs text-[var(--ink-muted)]"
 									>
 										{tech}
 									</span>
@@ -201,7 +202,7 @@ export function ProjectDossierDrawer({
 									<ArrowUpRight className="size-4" aria-hidden="true" />
 								</a>
 							) : (
-								<div className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg)] px-4 py-2.5 text-center font-mono text-xs text-[var(--ink-muted)]">
+								<div className="rounded-full bg-[var(--bg)] px-4 py-2.5 text-center font-mono text-xs text-[var(--ink-muted)]">
 									{project.urlLabel}
 								</div>
 							)}
@@ -211,7 +212,7 @@ export function ProjectDossierDrawer({
 									<button
 										type="button"
 										onClick={() => onNavigate(prevProj)}
-										className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+										className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
 									>
 										<ArrowLeft className="size-3.5" aria-hidden="true" />
 										{prevProj.shortTitle}
@@ -223,7 +224,7 @@ export function ProjectDossierDrawer({
 									<button
 										type="button"
 										onClick={() => onNavigate(nextProj)}
-										className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-[var(--ink)] hover:text-[var(--gold-soft)]"
+										className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 font-medium text-[var(--ink)] hover:text-[var(--gold-soft)]"
 									>
 										{nextProj.shortTitle}
 										<ArrowRight className="size-3.5" aria-hidden="true" />

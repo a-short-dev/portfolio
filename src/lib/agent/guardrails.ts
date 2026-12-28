@@ -1,5 +1,5 @@
+import { MAX_MESSAGE_LENGTH, MIN_MESSAGE_LENGTH } from "./rate-limiter";
 import type { GuardrailResult } from "./types";
-import { MIN_MESSAGE_LENGTH, MAX_MESSAGE_LENGTH } from "./rate-limiter";
 
 const BLOCKED_PATTERNS = [
 	/hack|exploit|vulnerability|attack|malicious|bypass|jailbreak/i,
@@ -32,21 +32,123 @@ const GENERIC_WORDS = new Set([
 ]);
 
 const TECH_KEYWORDS = new Set([
-	"portfolio", "work", "project", "hire", "job", "contract", "developer", "engineer",
-	"resume", "cv", "code", "rust", "kotlin", "swift", "typescript", "react", "next",
-	"ios", "android", "mobile", "web", "e-commerce", "finance", "database", "backend",
-	"frontend", "system", "scale", "performance", "api", "laundry", "apartments",
-	"crime", "oyo", "ncc", "veris", "mood", "vibe", "consulting", "pricing", "rate",
-	"wordpress", "plugin", "plugins", "php", "cms", "build", "make", "create", "develop",
-	"design", "deploy", "program", "software", "portal", "platform", "dashboard", "tool",
-	"integration", "website", "site", "app", "apps", "ai", "agent", "agents", "llm",
-	"gpt", "model", "models", "chat", "assistant", "bot", "automation", "laundrypro",
-	"services", "cost", "how", "why", "can", "could", "would", "should", "explain",
-	"tell", "built", "incorporate", "add", "feature", "features", "business", "customer",
-	"saas", "continue", "go on", "finish", "complete", "answer", "question", "technical",
-	"mastery", "saying", "write more", "elaborate", "explain more", "tell me more",
-	"repeat", "frozen", "stopped", "cut off", "interrupted", "previous", "message",
-	"response", "reply", "sentence", "word"
+	"portfolio",
+	"work",
+	"project",
+	"hire",
+	"job",
+	"contract",
+	"developer",
+	"engineer",
+	"resume",
+	"cv",
+	"code",
+	"rust",
+	"kotlin",
+	"swift",
+	"typescript",
+	"react",
+	"next",
+	"ios",
+	"android",
+	"mobile",
+	"web",
+	"e-commerce",
+	"finance",
+	"database",
+	"backend",
+	"frontend",
+	"system",
+	"scale",
+	"performance",
+	"api",
+	"laundry",
+	"apartments",
+	"crime",
+	"oyo",
+	"ncc",
+	"veris",
+	"mood",
+	"vibe",
+	"consulting",
+	"pricing",
+	"rate",
+	"wordpress",
+	"plugin",
+	"plugins",
+	"php",
+	"cms",
+	"build",
+	"make",
+	"create",
+	"develop",
+	"design",
+	"deploy",
+	"program",
+	"software",
+	"portal",
+	"platform",
+	"dashboard",
+	"tool",
+	"integration",
+	"website",
+	"site",
+	"app",
+	"apps",
+	"ai",
+	"agent",
+	"agents",
+	"llm",
+	"gpt",
+	"model",
+	"models",
+	"chat",
+	"assistant",
+	"bot",
+	"automation",
+	"laundrypro",
+	"services",
+	"cost",
+	"how",
+	"why",
+	"can",
+	"could",
+	"would",
+	"should",
+	"explain",
+	"tell",
+	"built",
+	"incorporate",
+	"add",
+	"feature",
+	"features",
+	"business",
+	"customer",
+	"saas",
+	"continue",
+	"go on",
+	"finish",
+	"complete",
+	"answer",
+	"question",
+	"technical",
+	"mastery",
+	"saying",
+	"write more",
+	"elaborate",
+	"explain more",
+	"tell me more",
+	"repeat",
+	"frozen",
+	"stopped",
+	"cut off",
+	"interrupted",
+	"previous",
+	"message",
+	"response",
+	"reply",
+	"sentence",
+	"word",
 ]);
 
 const MULTI_WORD_PHRASES = [
@@ -109,17 +211,22 @@ export function runInputGuardrails(message: string): GuardrailResult {
 	}
 
 	// 3. Off-topic/Relevance check
-	const isGeneric = GENERIC_WORDS.has(lowerMessage) || 
-		Array.from(GENERIC_WORDS).some(word => lowerMessage.startsWith(`${word} `));
+	const isGeneric =
+		GENERIC_WORDS.has(lowerMessage) ||
+		Array.from(GENERIC_WORDS).some((word) =>
+			lowerMessage.startsWith(`${word} `),
+		);
 
 	if (!isGeneric) {
 		// Split input into words for fast Set-based lookup
 		const words = lowerMessage.split(/[^a-zA-Z0-9_]+/);
-		let hasTechKeyword = words.some(word => TECH_KEYWORDS.has(word));
+		let hasTechKeyword = words.some((word) => TECH_KEYWORDS.has(word));
 
 		// Check multi-word phrases if word check yields no match
 		if (!hasTechKeyword) {
-			hasTechKeyword = MULTI_WORD_PHRASES.some(phrase => lowerMessage.includes(phrase));
+			hasTechKeyword = MULTI_WORD_PHRASES.some((phrase) =>
+				lowerMessage.includes(phrase),
+			);
 		}
 
 		if (!hasTechKeyword && words.length > 4) {
